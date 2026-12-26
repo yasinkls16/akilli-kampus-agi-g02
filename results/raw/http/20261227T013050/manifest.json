@@ -1,0 +1,19 @@
+{
+  "batch": "20261227T013050",
+  "kind": "http",
+  "started_at": "2026-12-27T01:30:50+03:00",
+  "group_id": "g02",
+  "kernel": "Linux 6.8.0-163-generic",
+  "os": "Ubuntu 22.04.5 LTS",
+  "docker_engine": "29.10.2",
+  "compose": "5.8.1",
+  "tc": "tc utility, iproute2-6.1.0, libbpf 1.1.2",
+  "git_commit": "35f113b1ce76be253d0d844c4eca274430707c52",
+  "git_dirty": true,
+  "scripts_sha256": "bee8a61ab9fe20aa106c88f99f88182077befb90bccaf826e16a078599a487a2",
+  "hypotheses_sha256": "c58a9898a143dfb5351bcf8ec2185c12d3e22fc6d3306348da03ec27fa2bc366",
+  "profiles": {"P0": "netem yok", "P1": "delay 50ms", "P2": "delay 50ms loss 1%"},
+  "netem_services": "client1",
+  "parameters": {"path": "/ping", "http_version": "HTTP/1.1", "connection": "koşu başına tek kalıcı bağlantı", "warmup": 10, "count": 100, "interval_ms": 200, "timeout_s": 5},
+  "images": [{"container":"smartcampus-app1-1","image":"smartcampus/app:1.0","id":"sha256:fdb1aef39bbfd38e9286a11e13e9e2841b9011595b5668c6f999b0057aa0bf2b"},{"container":"smartcampus-app2-1","image":"smartcampus/app:1.0","id":"sha256:fdb1aef39bbfd38e9286a11e13e9e2841b9011595b5668c6f999b0057aa0bf2b"},{"container":"smartcampus-broker-1","image":"eclipse-mosquitto:2.0.20","id":"sha256:21421af7b32bf9ce508e9090c8eb13bb81f410ca778dc205506180a6f862d0eb"},{"container":"smartcampus-client1-1","image":"smartcampus/client:1.0","id":"sha256:831802ba5d9bff18fde90b1db9cae2d4e2dde807a5889a91a73c2b4168edb54b"},{"container":"smartcampus-client2-1","image":"smartcampus/client:1.0","id":"sha256:831802ba5d9bff18fde90b1db9cae2d4e2dde807a5889a91a73c2b4168edb54b"},{"container":"smartcampus-collector-1","image":"smartcampus/iot:1.0","id":"sha256:8c3faaa9e3ce1f34933f6e62b4578991a6cc299ff0facd286667d40452f2a5ee"},{"container":"smartcampus-proxy-1","image":"caddy:2.8.4-alpine","id":"sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17"},{"container":"smartcampus-sensor1-1","image":"smartcampus/iot:1.0","id":"sha256:8c3faaa9e3ce1f34933f6e62b4578991a6cc299ff0facd286667d40452f2a5ee"},{"container":"smartcampus-sensor2-1","image":"smartcampus/iot:1.0","id":"sha256:8c3faaa9e3ce1f34933f6e62b4578991a6cc299ff0facd286667d40452f2a5ee"}]
+}

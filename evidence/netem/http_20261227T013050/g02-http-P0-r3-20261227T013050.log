@@ -1,0 +1,65 @@
+# g02-http-P0-r3-20261227T013050 | profil P0 | 2026-12-27T01:34:50+03:00
+client1 dev eth0: netem kuralı yok
+
+--- 2026-12-27T01:34:53+03:00 | client1 | ping profil öncesi
+PING 10.77.10.10 (10.77.10.10) 56(84) bytes of data.
+64 bytes from 10.77.10.10: icmp_seq=1 ttl=64 time=0.046 ms
+64 bytes from 10.77.10.10: icmp_seq=2 ttl=64 time=0.038 ms
+64 bytes from 10.77.10.10: icmp_seq=3 ttl=64 time=0.071 ms
+64 bytes from 10.77.10.10: icmp_seq=4 ttl=64 time=0.046 ms
+64 bytes from 10.77.10.10: icmp_seq=5 ttl=64 time=0.069 ms
+64 bytes from 10.77.10.10: icmp_seq=6 ttl=64 time=0.032 ms
+64 bytes from 10.77.10.10: icmp_seq=7 ttl=64 time=0.061 ms
+64 bytes from 10.77.10.10: icmp_seq=8 ttl=64 time=0.067 ms
+64 bytes from 10.77.10.10: icmp_seq=9 ttl=64 time=0.043 ms
+64 bytes from 10.77.10.10: icmp_seq=10 ttl=64 time=0.070 ms
+
+--- 10.77.10.10 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 1868ms
+rtt min/avg/max/mdev = 0.032/0.054/0.071/0.014 ms
+client1 P0 dev eth0: qdisc noqueue 0: root refcnt 2 
+
+--- 2026-12-27T01:34:55+03:00 | client1 | ping profil etkin
+PING 10.77.10.10 (10.77.10.10) 56(84) bytes of data.
+64 bytes from 10.77.10.10: icmp_seq=1 ttl=64 time=0.044 ms
+64 bytes from 10.77.10.10: icmp_seq=2 ttl=64 time=0.037 ms
+64 bytes from 10.77.10.10: icmp_seq=3 ttl=64 time=0.069 ms
+64 bytes from 10.77.10.10: icmp_seq=4 ttl=64 time=0.073 ms
+64 bytes from 10.77.10.10: icmp_seq=5 ttl=64 time=0.049 ms
+64 bytes from 10.77.10.10: icmp_seq=6 ttl=64 time=0.038 ms
+64 bytes from 10.77.10.10: icmp_seq=7 ttl=64 time=0.043 ms
+64 bytes from 10.77.10.10: icmp_seq=8 ttl=64 time=0.062 ms
+64 bytes from 10.77.10.10: icmp_seq=9 ttl=64 time=0.035 ms
+64 bytes from 10.77.10.10: icmp_seq=10 ttl=64 time=0.043 ms
+
+--- 10.77.10.10 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 1871ms
+rtt min/avg/max/mdev = 0.035/0.049/0.073/0.013 ms
+
+--- 2026-12-27T01:34:55+03:00 | client1 | tc -s qdisc ölçüm öncesi
+qdisc noqueue 0: root refcnt 2 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+
+--- 2026-12-27T01:35:18+03:00 | client1 | tc -s qdisc ölçüm sonrası
+qdisc noqueue 0: root refcnt 2 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+client1 dev eth0: netem kuralı yok
+
+--- 2026-12-27T01:35:20+03:00 | client1 | ping temizlik sonrası
+PING 10.77.10.10 (10.77.10.10) 56(84) bytes of data.
+64 bytes from 10.77.10.10: icmp_seq=1 ttl=64 time=0.044 ms
+64 bytes from 10.77.10.10: icmp_seq=2 ttl=64 time=0.042 ms
+64 bytes from 10.77.10.10: icmp_seq=3 ttl=64 time=0.068 ms
+64 bytes from 10.77.10.10: icmp_seq=4 ttl=64 time=0.034 ms
+64 bytes from 10.77.10.10: icmp_seq=5 ttl=64 time=0.069 ms
+64 bytes from 10.77.10.10: icmp_seq=6 ttl=64 time=0.069 ms
+64 bytes from 10.77.10.10: icmp_seq=7 ttl=64 time=0.070 ms
+64 bytes from 10.77.10.10: icmp_seq=8 ttl=64 time=0.060 ms
+64 bytes from 10.77.10.10: icmp_seq=9 ttl=64 time=0.045 ms
+64 bytes from 10.77.10.10: icmp_seq=10 ttl=64 time=0.045 ms
+
+--- 10.77.10.10 ping statistics ---
+10 packets transmitted, 10 received, 0% packet loss, time 1867ms
+rtt min/avg/max/mdev = 0.034/0.054/0.070/0.013 ms

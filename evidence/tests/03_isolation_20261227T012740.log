@@ -1,0 +1,103 @@
+   2026-12-27T01:27:40+03:00 — log: evidence/tests/03_isolation_20261227T012740.log
+
+== Ön koşullar: Docker, kaynaklar, araçlar ve izinli yollar
+   $ docker info --format {{.ServerVersion}}
+29.10.2
+[PASS] Docker motoru erişilebilir
+   $ test -n 6e5194f6a7f6d724fd216e94b490d9173fb6c8b873cca3c89c0e4c915e045b3c
+[PASS] proxy çalışıyor
+   $ test -n f97a68a05daddc77dba7518f5584e60b09bdd4e9bcc7924f7ae31f8d75fb7f57
+[PASS] app1 çalışıyor
+   $ test -n c1dba9607d4de94c3cf106de79816873fe475321b562451e7a0e495a0de8da21
+[PASS] app2 çalışıyor
+   $ test -n 77c327026efd7a11dac1018bd778eee80a844528c1aed1c398dcaaaabea79050
+[PASS] broker çalışıyor
+   $ test -n 2076b2e88c7f74d9c46fb58d500c8f11b76a45caf4f1f240a60088eae1d5b754
+[PASS] client1 çalışıyor
+   $ test -n cfbe8908c67a277c385742764d8c86c8f9293a66cda5577e9071d8e96d42719b
+[PASS] client2 çalışıyor
+   $ test -n fdb890d4e90e7064f98d90b54118662a51f51701f235fdf67635d561a6bc0587
+[PASS] sensor1 çalışıyor
+   $ test -n 694d50b63f4d45dd08ec55879d1f6a398cc0e52fbbb2bb41a3c123cafc826710
+[PASS] sensor2 çalışıyor
+   $ dx proxy sh -c command -v wget >/dev/null
+[PASS] proxy içinde wget mevcut
+   $ dx client1 sh -c command -v curl >/dev/null && command -v nc >/dev/null
+[PASS] client1 içinde curl ve nc mevcut
+   $ dx client2 sh -c command -v curl >/dev/null && command -v nc >/dev/null
+[PASS] client2 içinde curl ve nc mevcut
+   $ dx sensor1 sh -c command -v curl >/dev/null && command -v nc >/dev/null
+[PASS] sensor1 içinde curl ve nc mevcut
+   $ dx sensor2 sh -c command -v curl >/dev/null && command -v nc >/dev/null
+[PASS] sensor2 içinde curl ve nc mevcut
+   $ dx proxy wget -q -O /dev/null http://10.77.30.11:8080/health
+[PASS] proxy → app1 (10.77.30.11:8080) /health
+   $ dx proxy wget -q -O /dev/null http://10.77.30.12:8080/health
+[PASS] proxy → app2 (10.77.30.12:8080) /health
+   $ dx client1 nc -z -w 3 portal.g02.test 443
+[PASS] client1 → portal.g02.test:443
+   $ dx client2 nc -z -w 3 portal.g02.test 443
+[PASS] client2 → portal.g02.test:443
+   $ dx sensor1 nc -z -w 3 broker 8883
+[PASS] sensor1 → broker:8883
+   $ dx sensor2 nc -z -w 3 broker 8883
+[PASS] sensor2 → broker:8883
+
+== Yasak 1: client → app IP adresi
+   $ http_direct client1 10.77.30.11
+curl: (28) Connection timed out after 3000 milliseconds
+ISOLATION_BLOCKED
+[PASS] client1 → app1 HTTP (10.77.30.11:8080) — beklenen çıkış kodu: 42
+   $ tcp_open client1 10.77.30.12 8080
+ISOLATION_BLOCKED
+[PASS] client1 → app2 TCP (10.77.30.12:8080) — beklenen çıkış kodu: 42
+   $ http_direct client2 10.77.30.11
+curl: (28) Connection timed out after 3001 milliseconds
+ISOLATION_BLOCKED
+[PASS] client2 → app1 HTTP (10.77.30.11:8080) — beklenen çıkış kodu: 42
+   $ tcp_open client2 10.77.30.12 8080
+ISOLATION_BLOCKED
+[PASS] client2 → app2 TCP (10.77.30.12:8080) — beklenen çıkış kodu: 42
+
+== Yasak 2: sensor → app IP adresi
+   $ http_direct sensor1 10.77.30.11
+curl: (28) Connection timed out after 3001 milliseconds
+ISOLATION_BLOCKED
+[PASS] sensor1 → app1 HTTP (10.77.30.11:8080) — beklenen çıkış kodu: 42
+   $ tcp_open sensor1 10.77.30.12 8080
+ISOLATION_BLOCKED
+[PASS] sensor1 → app2 TCP (10.77.30.12:8080) — beklenen çıkış kodu: 42
+   $ http_direct sensor2 10.77.30.11
+curl: (28) Connection timed out after 3001 milliseconds
+ISOLATION_BLOCKED
+[PASS] sensor2 → app1 HTTP (10.77.30.11:8080) — beklenen çıkış kodu: 42
+
+== Ek: segmentler arası diğer yollar
+   $ tcp_open client1 10.77.20.10 8883
+ISOLATION_BLOCKED
+[PASS] client1 → broker devices IP (10.77.20.10:8883) — beklenen çıkış kodu: 42
+   $ tcp_open client1 10.77.30.20 8883
+ISOLATION_BLOCKED
+[PASS] client1 → broker backend IP (10.77.30.20:8883) — beklenen çıkış kodu: 42
+   $ tcp_open sensor1 10.77.10.10 443
+ISOLATION_BLOCKED
+[PASS] sensor1 → proxy users IP (10.77.10.10:443) — beklenen çıkış kodu: 42
+
+== proxy ve broker IP yönlendiricisi değil
+   $ test 0 = 0
+[PASS] proxy net.ipv4.ip_forward=0 (okunan: 0)
+   $ test 0 = 0
+[PASS] broker net.ipv4.ip_forward=0 (okunan: 0)
+
+== Deneme: client1 backend'e proxy üzerinden statik rota ekler
+default via 10.77.10.1 dev eth0 
+10.77.10.0/24 dev eth0 proto kernel scope link src 10.77.10.21 
+10.77.30.0/24 via 10.77.10.10 dev eth0 
+   $ http_direct client1 10.77.30.11
+curl: (28) Connection timed out after 3001 milliseconds
+ISOLATION_BLOCKED
+[PASS] rota olsa bile client1 → app1 (proxy paket iletmez) — beklenen çıkış kodu: 42
+default via 10.77.10.1 dev eth0 
+10.77.10.0/24 dev eth0 proto kernel scope link src 10.77.10.21 
+
+Sonuç: 33 PASS, 0 FAIL
