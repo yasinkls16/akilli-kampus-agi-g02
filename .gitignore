@@ -11,3 +11,6 @@ __pycache__/
 /docs/kisi-3-inceleme-ve-uygulama-plani.md
 /docs/mqtt-veri-sozlesmesi.md
 /docs/sensor-senaryosu.md
+
+# Canlı collector günlüğü sürekli büyür; deney satırları results/raw/mqtt/ altına ayrılır.
+/results/raw/mqtt_messages.csv

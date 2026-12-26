@@ -1,0 +1,2 @@
+# scripts/analyze.py grafikleri için (Python 3.11+). Ölçüm betikleri ek paket gerektirmez.
+matplotlib==3.11.2
