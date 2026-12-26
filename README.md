@@ -7,6 +7,7 @@ Bu depo, Bilgisayar Ağları dersi (2026-2027) proje çalışması kapsamında t
 - MQTT collector veri ve sağlık davranışı: **[docs/mqtt-collector.md](docs/mqtt-collector.md)**
 - MQTT sera sensörleri ve deney komutu: **[docs/mqtt-sensors.md](docs/mqtt-sensors.md)**
 - MQTT güvenlik kabul testleri: **[docs/mqtt-security-tests.md](docs/mqtt-security-tests.md)**
+- Ağ bozulması deneyleri, rapor Bölüm 6–7 taslağı: **[docs/rapor-bolum-6-7.md](docs/rapor-bolum-6-7.md)**, hipotezler: **[docs/deney-hipotezleri.md](docs/deney-hipotezleri.md)**, video akışı: **[docs/video-gorev-6-7.md](docs/video-gorev-6-7.md)**
 - MQTT rapor Bölüm 5 taslağı ve ekip devri: **[docs/mqtt.md](docs/mqtt.md)**, **[contributions.md](contributions.md)**
 
 ## Amaç
@@ -83,7 +84,33 @@ chmod 644 runtime/trust/caddy-root.crt
 - **DNS** testi portal ve proxy adreslerini denetler. Uygulama adlarının backend içinde çözüldüğünü kontrol eder. Users ağında olumsuz sorgu zaman aşımına uğrarsa, başarılı DNS kontrollerine ek olarak app ağ üyeliğinin yokluğu ve sistem çözümleyicisinde adres çıkmaması birlikte aranır. Zaman aşımı veya SERVFAIL, NXDOMAIN olarak yorumlanmaz.
 - **Trafik** testi client1 üzerinde iki kısa kayıt üretir. `evidence/pcap/dns_*.pcap` Docker DNS sorgusunu ve yanıtını içerir. İkinci kayıtta istemcinin users arayüzündeki komşu önbelleği temizlenir. `portal_*.pcap` aynı ağdaki proxy için ARP isteğini ve yanıtını, TCP üçlü el sıkışmasını (SYN, SYN-ACK, ACK), TLS ClientHello ve ServerHello mesajlarını ve şifreli trafiği gösterir. TShark ile belirlenen paket numaraları ve test sonuçları `evidence/tests/` altında yer alır. Bu yakalama proxy ile uygulamalar arasındaki HTTP bağlantısını içermez.
 
-## Komutlar (Görev 1–4)
+## Ağ bozulması deneyleri ve analiz (Görev 6–7)
+
+Servisler `./scripts/up.sh` ile çalışırken:
+
+```bash
+./scripts/exp_http.sh            # 3 profil × 3 tekrar × 100 istek, yaklaşık 6 dakika
+./scripts/exp_mqtt.sh            # 3 profil × 2 QoS × 3 tekrar, yaklaşık 45 dakika
+
+python3 -m venv runtime/venv && runtime/venv/bin/pip install -r scripts/requirements-analysis.txt
+runtime/venv/bin/python scripts/analyze.py    # results/summary/ ve results/figures/
+python3 scripts/report.py                     # rapor taslağındaki tabloları günceller
+```
+
+Profiller yalnız deney istemcisinin veya sensörlerin çıkış arayüzüne uygulanır: **P0** kural yok, **P1** 50 ms gecikme, **P2** 50 ms gecikme ve %1 kayıp. Her koşudan önce eski kural silinir; kural hata veya `Ctrl+C` durumunda da kaldırılır. Çekirdekte `sch_netem` modülü gerekir. MQTT deneyi canlı sensör yayınını durdurur ve bitince geri açar. Aynı anda iki deney başlatılamaz.
+
+Tek bir koşuyu canlı göstermek için matrisin bir bölümü seçilebilir. Bu kayıtlar resmî veriye karışmaz, `runtime/demo/` altına yazılır:
+
+```bash
+./scripts/exp_http.sh --profiles P2 --repeats 1
+./scripts/exp_mqtt.sh --profiles P2 --qos 1 --repeats 1
+./scripts/netem.sh custom client1 delay 100ms loss 5%   # başka bir ağ koşulu
+./scripts/netem.sh clear client1
+```
+
+Ham veriler `results/raw/http/<grup>/` ve `results/raw/mqtt/<grup>/` altındadır. MQTT koşularında `*_sensorN.jsonl` göndericinin, `*_received.csv` collector'ın kaydıdır. `manifest.json` ortamı ve parametreleri, `netem.csv` ping ve düşen paket sayılarını tutar. Ham `tc` ve `ping` çıktıları `evidence/netem/` altındadır.
+
+## Komutlar (Görev 1–7)
 
 | Komut | Görev | Ne yapar |
 |---|---|---|
@@ -97,6 +124,10 @@ chmod 644 runtime/trust/caddy-root.crt
 | `./scripts/tests/02_dns.sh` | 3 | İstemcinin DNS ayarlarını, A ve SOA yanıtlarını gösterir. Portal ve proxy adreslerini çalışan konteynerin IP adresiyle karşılaştırır |
 | `./scripts/tests/05_captures.sh` | 3 | DNS ve ARP/TCP/TLS trafiğini iki PCAP dosyasına kaydeder ve paket numaralarını doğrular |
 | `./scripts/tests/01_http_tls.sh` | 4 | Sertifika, HTTP durumu, JSON gövdesi ve iki uygulamanın sırayla yanıt verdiğini kontrol eder |
+| `./scripts/exp_http.sh` | 6–7 | HTTP deney matrisi (900 ölçüm isteği) → `results/raw/http/`, `evidence/netem/` |
+| `./scripts/exp_mqtt.sh` | 6–7 | MQTT deney matrisi (18 koşu) → `results/raw/mqtt/`, `evidence/netem/` |
+| `./scripts/netem.sh apply\|custom\|show\|clear <servis> ...` | 7 | `client1`, `sensor1` veya `sensor2` çıkışına netem profili uygular, gösterir, kaldırır |
+| `scripts/analyze.py`, `scripts/report.py` | 6 | Ham veriden tablo, grafik ve hipotez ölçütleri; rapor bloklarını günceller |
 
 ## Dosya Yapısı (Mevcut Dosyalar)
 
@@ -126,9 +157,20 @@ scripts/tests/01_http_tls.sh  HTTPS ve yük dağıtımı testi
 scripts/tests/02_dns.sh       Docker DNS ve ağ kapsamı testi
 scripts/tests/05_captures.sh  iki trafik kaydı ve TShark kontrolleri → evidence/pcap/ ve evidence/tests/
 scripts/tests/03_isolation.sh ağ yalıtımı ve yönlendirici olmama testi → evidence/tests/
+scripts/netem.sh              P0/P1/P2 ağ profilleri (tc netem)
+scripts/exp_http.sh           HTTP deney matrisi
+scripts/exp_mqtt.sh           MQTT deney matrisi
+scripts/exp_lib.sh            iki deneyin ortak akışı: ping, qdisc kaydı, temizlik, manifest
+scripts/http_measure.py       client1 içinde çalışan HTTP/1.1 ölçüm aracı
+scripts/analyze.py            ham veri → results/summary/ ve results/figures/
+scripts/report.py             özet sayılar → docs/rapor-bolum-6-7.md
+scripts/requirements-analysis.txt grafik kütüphanesinin sabit sürümü
+scripts/tests/test_analyze.py, test_http_measure.py  ölçüm ve analiz birim testleri
 evidence/                     sürüm, ağ inceleme ve test kanıtları (.gitkeep)
-results/raw/                  ham ölçüm verileri dizini (.gitkeep)
-results/figures/              grafikler dizini (.gitkeep)
+evidence/netem/               koşu başına tc qdisc ve ping çıktıları
+results/raw/                  ham ölçüm verileri (http/, mqtt/)
+results/summary/              analyze.py tabloları ve summary.json
+results/figures/              açıklamalı grafikler
 runtime/                      YEREL üretilen güven sertifikaları ve sırlar (.gitignore ile hariç)
 ```
 
@@ -139,10 +181,10 @@ Proje modülleri 5 parçalık iş bölümüyle ayrı özellik dallarında geliş
 1. **Kurulum ve Ağ Yalıtımı (Görev 1–2 — main ile birleştirildi):** Docker Compose altyapısı, üç izole ağ (`users`, `devices`, `backend`), yaşam döngüsü betikleri, ağ inceleme ve erişim yalıtımı doğrulamaları, mimari dokümantasyon.
 2. **Web Hizmeti, TLS ve DNS/Trafik Analizi (Görev 3–4 — main ile birleştirildi):** Ters vekil (Caddy) yapılandırması ile HTTPS sonlandırma ve yük dağıtımı, iki web uygulaması örneği (`app1`, `app2`), gömülü DNS çözümleme ve trafik yakalama (PCAP) doğrulamaları.
 3. **IoT / MQTT Güvenliği, Sensör Senaryosu ve Hipotezler (Görev 5 ve 9 — uygulama ve canlı güvenlik testleri tamamlandı):** Yerel CA ve sertifika/parola üretimi, Mosquitto TLS ve ACL yapılandırması, sensör ve veri toplayıcı servisleri, güvenlik testleri, özgün senaryo ve iki deney öncesi hipotez. Çalışma belgeleri yerel olarak tutulur; deney sonuçları ölçülüp incelendikçe paylaşılır.
-4. **Ağ Bozulması, Deneyler ve Veri Analizi (Görev 6–7 — planlanan):** `tc netem` P0/P1/P2 profilleri, HTTP ve MQTT deney matrisleri, ham ölçümler, grafikler ve hipotez sonuçlarının yorumlanması. MQTT için 3. kişinin veri sözleşmesi kullanılır.
+4. **Ağ Bozulması, Deneyler ve Veri Analizi (Görev 6–7 — ölçümler ve analiz tamamlandı):** `tc netem` P0/P1/P2 profilleri, HTTP ve MQTT deney matrisleri, ham ölçümler, grafikler ve hipotez sonuçlarının yorumlanması. MQTT için 3. kişinin veri sözleşmesi kullanılır.
 5. **Sunucu Kesintisi ve Final Paketleme (Görev 8 ve 10 — planlanan):** app1 kesinti/toparlanma deneyi, final rapor, kabul kontrolü, teslim paketi ve video. Her kişi kendi rapor/video bölümünü sağlar; sonuç değerlendirmesi 3. ve 4. kişinin birlikte doğruladığı ölçümlere dayanır.
 
-Görev 5'in broker, sensör, collector ve MQTT güvenlik testleri eklenmiştir. Yalıtılmış Linux test kopyasında iki ardışık canlı MQTT kabul koşusu 22 PASS / 0 FAIL vermiştir. Seçilmiş sır denetimli loglar ve 140 satırlık temel CSV `evidence/tests/mqtt-phase5/` ve `results/raw/` altındadır. Resmî 18 koşuluk MQTT ağ bozulması deneyleri ve hipotez sonuçları Görev 7/9 analiz aşamasına bağlıdır.
+Görev 5'in broker, sensör, collector ve MQTT güvenlik testleri eklenmiştir. Yalıtılmış Linux test kopyasında iki ardışık canlı MQTT kabul koşusu 22 PASS / 0 FAIL vermiştir. Seçilmiş sır denetimli loglar ve 140 satırlık temel CSV `evidence/tests/mqtt-phase5/` ve `results/raw/` altındadır. 900 istekli HTTP ve 18 koşuluk MQTT ağ bozulması deneyleri ile hipotez sonuçları [rapor Bölüm 6–7 taslağındadır](docs/rapor-bolum-6-7.md).
 
 ## Sorun Giderme
 

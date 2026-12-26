@@ -1,0 +1,1429 @@
+{
+  "http_batch": "20261227T013050",
+  "mqtt_batch": "20261227T013556",
+  "batches": {
+    "http": [
+      {
+        "batch": "20261227T013050",
+        "complete": true,
+        "runs": 9
+      }
+    ],
+    "mqtt": [
+      {
+        "batch": "20261227T013556",
+        "complete": true,
+        "runs": 18
+      }
+    ]
+  },
+  "http_runs": [
+    {
+      "exp_id": "g02-http-P0-r1-20261227T013050",
+      "profile": "P0",
+      "repeat": 1,
+      "requests": 100,
+      "success": 100,
+      "timeouts": 0,
+      "other_failures": 0,
+      "success_pct": 100.0,
+      "median_ms": 0.9475,
+      "p95_ms": 1.525,
+      "max_ms": 41.292,
+      "over_200ms": 0,
+      "reconnects": 0,
+      "warmup": 10
+    },
+    {
+      "exp_id": "g02-http-P0-r2-20261227T013050",
+      "profile": "P0",
+      "repeat": 2,
+      "requests": 100,
+      "success": 100,
+      "timeouts": 0,
+      "other_failures": 0,
+      "success_pct": 100.0,
+      "median_ms": 1.2,
+      "p95_ms": 1.428,
+      "max_ms": 41.698,
+      "over_200ms": 0,
+      "reconnects": 0,
+      "warmup": 10
+    },
+    {
+      "exp_id": "g02-http-P0-r3-20261227T013050",
+      "profile": "P0",
+      "repeat": 3,
+      "requests": 100,
+      "success": 100,
+      "timeouts": 0,
+      "other_failures": 0,
+      "success_pct": 100.0,
+      "median_ms": 1.202,
+      "p95_ms": 1.393,
+      "max_ms": 41.718,
+      "over_200ms": 0,
+      "reconnects": 0,
+      "warmup": 10
+    },
+    {
+      "exp_id": "g02-http-P1-r1-20261227T013050",
+      "profile": "P1",
+      "repeat": 1,
+      "requests": 100,
+      "success": 100,
+      "timeouts": 0,
+      "other_failures": 0,
+      "success_pct": 100.0,
+      "median_ms": 50.91,
+      "p95_ms": 51.135,
+      "max_ms": 90.732,
+      "over_200ms": 0,
+      "reconnects": 0,
+      "warmup": 10
+    },
+    {
+      "exp_id": "g02-http-P1-r2-20261227T013050",
+      "profile": "P1",
+      "repeat": 2,
+      "requests": 100,
+      "success": 100,
+      "timeouts": 0,
+      "other_failures": 0,
+      "success_pct": 100.0,
+      "median_ms": 50.8935,
+      "p95_ms": 51.323,
+      "max_ms": 52.077,
+      "over_200ms": 0,
+      "reconnects": 0,
+      "warmup": 10
+    },
+    {
+      "exp_id": "g02-http-P1-r3-20261227T013050",
+      "profile": "P1",
+      "repeat": 3,
+      "requests": 100,
+      "success": 100,
+      "timeouts": 0,
+      "other_failures": 0,
+      "success_pct": 100.0,
+      "median_ms": 51.1205,
+      "p95_ms": 51.746,
+      "max_ms": 92.03,
+      "over_200ms": 0,
+      "reconnects": 0,
+      "warmup": 10
+    },
+    {
+      "exp_id": "g02-http-P2-r1-20261227T013050",
+      "profile": "P2",
+      "repeat": 1,
+      "requests": 100,
+      "success": 100,
+      "timeouts": 0,
+      "other_failures": 0,
+      "success_pct": 100.0,
+      "median_ms": 50.84,
+      "p95_ms": 51.012,
+      "max_ms": 304.861,
+      "over_200ms": 1,
+      "reconnects": 0,
+      "warmup": 10
+    },
+    {
+      "exp_id": "g02-http-P2-r2-20261227T013050",
+      "profile": "P2",
+      "repeat": 2,
+      "requests": 100,
+      "success": 100,
+      "timeouts": 0,
+      "other_failures": 0,
+      "success_pct": 100.0,
+      "median_ms": 51.3335,
+      "p95_ms": 51.891,
+      "max_ms": 305.985,
+      "over_200ms": 3,
+      "reconnects": 0,
+      "warmup": 10
+    },
+    {
+      "exp_id": "g02-http-P2-r3-20261227T013050",
+      "profile": "P2",
+      "repeat": 3,
+      "requests": 100,
+      "success": 100,
+      "timeouts": 0,
+      "other_failures": 0,
+      "success_pct": 100.0,
+      "median_ms": 51.1065,
+      "p95_ms": 51.781,
+      "max_ms": 308.516,
+      "over_200ms": 1,
+      "reconnects": 0,
+      "warmup": 10
+    }
+  ],
+  "http": {
+    "P0": {
+      "success_pct": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "median_ms": {
+        "mean": 1.1165,
+        "min": 0.9475,
+        "max": 1.202
+      },
+      "p95_ms": {
+        "mean": 1.4486666666666668,
+        "min": 1.393,
+        "max": 1.525
+      },
+      "max_ms": 41.718,
+      "over_200ms": 0
+    },
+    "P1": {
+      "success_pct": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "median_ms": {
+        "mean": 50.97466666666667,
+        "min": 50.8935,
+        "max": 51.1205
+      },
+      "p95_ms": {
+        "mean": 51.40133333333333,
+        "min": 51.135,
+        "max": 51.746
+      },
+      "max_ms": 92.03,
+      "over_200ms": 0
+    },
+    "P2": {
+      "success_pct": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "median_ms": {
+        "mean": 51.093333333333334,
+        "min": 50.84,
+        "max": 51.3335
+      },
+      "p95_ms": {
+        "mean": 51.56133333333333,
+        "min": 51.012,
+        "max": 51.891
+      },
+      "max_ms": 308.516,
+      "over_200ms": 5
+    }
+  },
+  "mqtt_runs": [
+    {
+      "exp_id": "g02-mqtt-P0-q0-r1-20261227T013556",
+      "profile": "P0",
+      "qos": 0,
+      "repeat": 1,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 0.5295276641845703,
+      "p95_ms": 0.8416175842285156,
+      "max_ms": 40.721893310546875,
+      "over_200ms": 0,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q0-r2-20261227T013556",
+      "profile": "P0",
+      "qos": 0,
+      "repeat": 2,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 0.5496740341186523,
+      "p95_ms": 0.8394718170166016,
+      "max_ms": 40.86923599243164,
+      "over_200ms": 0,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q0-r3-20261227T013556",
+      "profile": "P0",
+      "qos": 0,
+      "repeat": 3,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 0.7815361022949219,
+      "p95_ms": 1.3124942779541016,
+      "max_ms": 1.4269351959228516,
+      "over_200ms": 0,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q1-r1-20261227T013556",
+      "profile": "P0",
+      "qos": 1,
+      "repeat": 1,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 0.7762908935546875,
+      "p95_ms": 1.3058185577392578,
+      "max_ms": 1.8541812896728516,
+      "over_200ms": 0,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q1-r2-20261227T013556",
+      "profile": "P0",
+      "qos": 1,
+      "repeat": 2,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 0.5793571472167969,
+      "p95_ms": 0.8289813995361328,
+      "max_ms": 40.90452194213867,
+      "over_200ms": 0,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q1-r3-20261227T013556",
+      "profile": "P0",
+      "qos": 1,
+      "repeat": 3,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 0.6780624389648438,
+      "p95_ms": 0.8180141448974609,
+      "max_ms": 1.3589859008789062,
+      "over_200ms": 0,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q0-r1-20261227T013556",
+      "profile": "P1",
+      "qos": 0,
+      "repeat": 1,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 50.58610439300537,
+      "p95_ms": 51.17225646972656,
+      "max_ms": 89.40315246582031,
+      "over_200ms": 0,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q0-r2-20261227T013556",
+      "profile": "P1",
+      "qos": 0,
+      "repeat": 2,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 50.585150718688965,
+      "p95_ms": 51.15985870361328,
+      "max_ms": 90.24906158447266,
+      "over_200ms": 0,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q0-r3-20261227T013556",
+      "profile": "P1",
+      "qos": 0,
+      "repeat": 3,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 50.63354969024658,
+      "p95_ms": 51.247596740722656,
+      "max_ms": 89.2643928527832,
+      "over_200ms": 0,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q1-r1-20261227T013556",
+      "profile": "P1",
+      "qos": 1,
+      "repeat": 1,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 50.54271221160889,
+      "p95_ms": 50.98700523376465,
+      "max_ms": 88.79756927490234,
+      "over_200ms": 0,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q1-r2-20261227T013556",
+      "profile": "P1",
+      "qos": 1,
+      "repeat": 2,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 50.61542987823486,
+      "p95_ms": 51.13625526428223,
+      "max_ms": 86.78936958312988,
+      "over_200ms": 0,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q1-r3-20261227T013556",
+      "profile": "P1",
+      "qos": 1,
+      "repeat": 3,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 50.62258243560791,
+      "p95_ms": 51.14245414733887,
+      "max_ms": 89.62059020996094,
+      "over_200ms": 0,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q0-r1-20261227T013556",
+      "profile": "P2",
+      "qos": 0,
+      "repeat": 1,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 50.58944225311279,
+      "p95_ms": 50.9185791015625,
+      "max_ms": 309.8320960998535,
+      "over_200ms": 3,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q0-r2-20261227T013556",
+      "profile": "P2",
+      "qos": 0,
+      "repeat": 2,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 50.60720443725586,
+      "p95_ms": 51.146745681762695,
+      "max_ms": 312.99710273742676,
+      "over_200ms": 3,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q0-r3-20261227T013556",
+      "profile": "P2",
+      "qos": 0,
+      "repeat": 3,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 50.615668296813965,
+      "p95_ms": 51.142215728759766,
+      "max_ms": 357.06281661987305,
+      "over_200ms": 4,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q1-r1-20261227T013556",
+      "profile": "P2",
+      "qos": 1,
+      "repeat": 1,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 50.62592029571533,
+      "p95_ms": 51.19776725769043,
+      "max_ms": 304.6000003814697,
+      "over_200ms": 1,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q1-r2-20261227T013556",
+      "profile": "P2",
+      "qos": 1,
+      "repeat": 2,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 50.6284236907959,
+      "p95_ms": 51.199913024902344,
+      "max_ms": 306.9148063659668,
+      "over_200ms": 1,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q1-r3-20261227T013556",
+      "profile": "P2",
+      "qos": 1,
+      "repeat": 3,
+      "produced": 240,
+      "sender_failed": 0,
+      "received_rows": 240,
+      "unique": 240,
+      "lost": 0,
+      "duplicates": 0,
+      "delivery_pct": 100.0,
+      "median_ms": 50.59003829956055,
+      "p95_ms": 50.96888542175293,
+      "max_ms": 308.502197265625,
+      "over_200ms": 4,
+      "sensor1_unique": 120,
+      "sensor1_produced": 120,
+      "sensor2_unique": 120,
+      "sensor2_produced": 120
+    }
+  ],
+  "mqtt": {
+    "P0/QoS0": {
+      "delivery_pct": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "duplicates": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "median_ms": {
+        "mean": 0.6202459335327148,
+        "min": 0.5295276641845703,
+        "max": 0.7815361022949219
+      },
+      "p95_ms": {
+        "mean": 0.9978612263997396,
+        "min": 0.8394718170166016,
+        "max": 1.3124942779541016
+      },
+      "max_ms": 40.86923599243164,
+      "over_200ms": 0
+    },
+    "P0/QoS1": {
+      "delivery_pct": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "duplicates": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "median_ms": {
+        "mean": 0.6779034932454427,
+        "min": 0.5793571472167969,
+        "max": 0.7762908935546875
+      },
+      "p95_ms": {
+        "mean": 0.9842713673909506,
+        "min": 0.8180141448974609,
+        "max": 1.3058185577392578
+      },
+      "max_ms": 40.90452194213867,
+      "over_200ms": 0
+    },
+    "P1/QoS0": {
+      "delivery_pct": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "duplicates": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "median_ms": {
+        "mean": 50.60160160064697,
+        "min": 50.585150718688965,
+        "max": 50.63354969024658
+      },
+      "p95_ms": {
+        "mean": 51.1932373046875,
+        "min": 51.15985870361328,
+        "max": 51.247596740722656
+      },
+      "max_ms": 90.24906158447266,
+      "over_200ms": 0
+    },
+    "P1/QoS1": {
+      "delivery_pct": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "duplicates": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "median_ms": {
+        "mean": 50.59357484181722,
+        "min": 50.54271221160889,
+        "max": 50.62258243560791
+      },
+      "p95_ms": {
+        "mean": 51.088571548461914,
+        "min": 50.98700523376465,
+        "max": 51.14245414733887
+      },
+      "max_ms": 89.62059020996094,
+      "over_200ms": 0
+    },
+    "P2/QoS0": {
+      "delivery_pct": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "duplicates": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "median_ms": {
+        "mean": 50.60410499572754,
+        "min": 50.58944225311279,
+        "max": 50.615668296813965
+      },
+      "p95_ms": {
+        "mean": 51.069180170694985,
+        "min": 50.9185791015625,
+        "max": 51.146745681762695
+      },
+      "max_ms": 357.06281661987305,
+      "over_200ms": 10
+    },
+    "P2/QoS1": {
+      "delivery_pct": {
+        "mean": 100.0,
+        "min": 100.0,
+        "max": 100.0
+      },
+      "duplicates": {
+        "mean": 0.0,
+        "min": 0,
+        "max": 0
+      },
+      "median_ms": {
+        "mean": 50.61479409535726,
+        "min": 50.59003829956055,
+        "max": 50.6284236907959
+      },
+      "p95_ms": {
+        "mean": 51.122188568115234,
+        "min": 50.96888542175293,
+        "max": 51.199913024902344
+      },
+      "max_ms": 308.502197265625,
+      "over_200ms": 6
+    }
+  },
+  "netem": [
+    {
+      "exp_id": "g02-http-P0-r1-20261227T013050",
+      "service": "client1",
+      "profile": "P0",
+      "packets": "",
+      "netem_dropped": "",
+      "ping_before_ms": "0.042",
+      "ping_during_ms": "0.043",
+      "ping_after_ms": "0.046"
+    },
+    {
+      "exp_id": "g02-http-P1-r1-20261227T013050",
+      "service": "client1",
+      "profile": "P1",
+      "packets": "228",
+      "netem_dropped": "0",
+      "ping_before_ms": "0.050",
+      "ping_during_ms": "50.062",
+      "ping_after_ms": "0.033"
+    },
+    {
+      "exp_id": "g02-http-P2-r1-20261227T013050",
+      "service": "client1",
+      "profile": "P2",
+      "packets": "228",
+      "netem_dropped": "3",
+      "ping_before_ms": "0.036",
+      "ping_during_ms": "50.045",
+      "ping_after_ms": "0.034"
+    },
+    {
+      "exp_id": "g02-http-P1-r2-20261227T013050",
+      "service": "client1",
+      "profile": "P1",
+      "packets": "228",
+      "netem_dropped": "0",
+      "ping_before_ms": "0.033",
+      "ping_during_ms": "50.041",
+      "ping_after_ms": "0.054"
+    },
+    {
+      "exp_id": "g02-http-P2-r2-20261227T013050",
+      "service": "client1",
+      "profile": "P2",
+      "packets": "227",
+      "netem_dropped": "4",
+      "ping_before_ms": "0.041",
+      "ping_during_ms": "50.057",
+      "ping_after_ms": "0.054"
+    },
+    {
+      "exp_id": "g02-http-P0-r2-20261227T013050",
+      "service": "client1",
+      "profile": "P0",
+      "packets": "",
+      "netem_dropped": "",
+      "ping_before_ms": "0.054",
+      "ping_during_ms": "0.054",
+      "ping_after_ms": "0.051"
+    },
+    {
+      "exp_id": "g02-http-P2-r3-20261227T013050",
+      "service": "client1",
+      "profile": "P2",
+      "packets": "226",
+      "netem_dropped": "3",
+      "ping_before_ms": "0.049",
+      "ping_during_ms": "50.150",
+      "ping_after_ms": "0.048"
+    },
+    {
+      "exp_id": "g02-http-P0-r3-20261227T013050",
+      "service": "client1",
+      "profile": "P0",
+      "packets": "",
+      "netem_dropped": "",
+      "ping_before_ms": "0.054",
+      "ping_during_ms": "0.049",
+      "ping_after_ms": "0.054"
+    },
+    {
+      "exp_id": "g02-http-P1-r3-20261227T013050",
+      "service": "client1",
+      "profile": "P1",
+      "packets": "228",
+      "netem_dropped": "0",
+      "ping_before_ms": "0.056",
+      "ping_during_ms": "50.239",
+      "ping_after_ms": "0.058"
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q0-r1-20261227T013556",
+      "service": "sensor1",
+      "profile": "P0",
+      "packets": "",
+      "netem_dropped": "",
+      "ping_before_ms": "0.049",
+      "ping_during_ms": "0.045",
+      "ping_after_ms": "0.053"
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q0-r1-20261227T013556",
+      "service": "sensor2",
+      "profile": "P0",
+      "packets": "",
+      "netem_dropped": "",
+      "ping_before_ms": "0.050",
+      "ping_during_ms": "0.043",
+      "ping_after_ms": "0.052"
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q1-r1-20261227T013556",
+      "service": "sensor1",
+      "profile": "P0",
+      "packets": "",
+      "netem_dropped": "",
+      "ping_before_ms": "0.054",
+      "ping_during_ms": "0.052",
+      "ping_after_ms": "0.047"
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q1-r1-20261227T013556",
+      "service": "sensor2",
+      "profile": "P0",
+      "packets": "",
+      "netem_dropped": "",
+      "ping_before_ms": "0.047",
+      "ping_during_ms": "0.056",
+      "ping_after_ms": "0.053"
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q0-r1-20261227T013556",
+      "service": "sensor1",
+      "profile": "P1",
+      "packets": "137",
+      "netem_dropped": "0",
+      "ping_before_ms": "0.053",
+      "ping_during_ms": "50.076",
+      "ping_after_ms": "0.055"
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q0-r1-20261227T013556",
+      "service": "sensor2",
+      "profile": "P1",
+      "packets": "137",
+      "netem_dropped": "0",
+      "ping_before_ms": "0.050",
+      "ping_during_ms": "50.135",
+      "ping_after_ms": "0.053"
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q1-r1-20261227T013556",
+      "service": "sensor1",
+      "profile": "P1",
+      "packets": "254",
+      "netem_dropped": "0",
+      "ping_before_ms": "0.054",
+      "ping_during_ms": "50.115",
+      "ping_after_ms": "0.053"
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q1-r1-20261227T013556",
+      "service": "sensor2",
+      "profile": "P1",
+      "packets": "253",
+      "netem_dropped": "0",
+      "ping_before_ms": "0.051",
+      "ping_during_ms": "50.177",
+      "ping_after_ms": "0.051"
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q0-r1-20261227T013556",
+      "service": "sensor1",
+      "profile": "P2",
+      "packets": "137",
+      "netem_dropped": "1",
+      "ping_before_ms": "0.057",
+      "ping_during_ms": "50.106",
+      "ping_after_ms": "0.050"
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q0-r1-20261227T013556",
+      "service": "sensor2",
+      "profile": "P2",
+      "packets": "137",
+      "netem_dropped": "2",
+      "ping_before_ms": "0.049",
+      "ping_during_ms": "50.128",
+      "ping_after_ms": "0.068"
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q1-r1-20261227T013556",
+      "service": "sensor1",
+      "profile": "P2",
+      "packets": "254",
+      "netem_dropped": "1",
+      "ping_before_ms": "0.052",
+      "ping_during_ms": "50.138",
+      "ping_after_ms": "0.052"
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q1-r1-20261227T013556",
+      "service": "sensor2",
+      "profile": "P2",
+      "packets": "253",
+      "netem_dropped": "2",
+      "ping_before_ms": "0.054",
+      "ping_during_ms": "50.132",
+      "ping_after_ms": "0.053"
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q1-r2-20261227T013556",
+      "service": "sensor1",
+      "profile": "P1",
+      "packets": "253",
+      "netem_dropped": "0",
+      "ping_before_ms": "0.053",
+      "ping_during_ms": "50.079",
+      "ping_after_ms": "0.057"
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q1-r2-20261227T013556",
+      "service": "sensor2",
+      "profile": "P1",
+      "packets": "254",
+      "netem_dropped": "0",
+      "ping_before_ms": "0.051",
+      "ping_during_ms": "50.062",
+      "ping_after_ms": "0.050"
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q0-r2-20261227T013556",
+      "service": "sensor1",
+      "profile": "P1",
+      "packets": "137",
+      "netem_dropped": "0",
+      "ping_before_ms": "0.056",
+      "ping_during_ms": "50.167",
+      "ping_after_ms": "0.053"
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q0-r2-20261227T013556",
+      "service": "sensor2",
+      "profile": "P1",
+      "packets": "137",
+      "netem_dropped": "0",
+      "ping_before_ms": "0.054",
+      "ping_during_ms": "50.164",
+      "ping_after_ms": "0.055"
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q1-r2-20261227T013556",
+      "service": "sensor1",
+      "profile": "P2",
+      "packets": "254",
+      "netem_dropped": "2",
+      "ping_before_ms": "0.054",
+      "ping_during_ms": "50.096",
+      "ping_after_ms": "0.053"
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q1-r2-20261227T013556",
+      "service": "sensor2",
+      "profile": "P2",
+      "packets": "253",
+      "netem_dropped": "2",
+      "ping_before_ms": "0.057",
+      "ping_during_ms": "50.065",
+      "ping_after_ms": "0.054"
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q0-r2-20261227T013556",
+      "service": "sensor1",
+      "profile": "P2",
+      "packets": "137",
+      "netem_dropped": "1",
+      "ping_before_ms": "0.050",
+      "ping_during_ms": "50.170",
+      "ping_after_ms": "0.050"
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q0-r2-20261227T013556",
+      "service": "sensor2",
+      "profile": "P2",
+      "packets": "137",
+      "netem_dropped": "2",
+      "ping_before_ms": "0.053",
+      "ping_during_ms": "50.164",
+      "ping_after_ms": "0.056"
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q1-r2-20261227T013556",
+      "service": "sensor1",
+      "profile": "P0",
+      "packets": "",
+      "netem_dropped": "",
+      "ping_before_ms": "0.044",
+      "ping_during_ms": "0.042",
+      "ping_after_ms": "0.053"
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q1-r2-20261227T013556",
+      "service": "sensor2",
+      "profile": "P0",
+      "packets": "",
+      "netem_dropped": "",
+      "ping_before_ms": "0.048",
+      "ping_during_ms": "0.046",
+      "ping_after_ms": "0.054"
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q0-r2-20261227T013556",
+      "service": "sensor1",
+      "profile": "P0",
+      "packets": "",
+      "netem_dropped": "",
+      "ping_before_ms": "0.050",
+      "ping_during_ms": "0.055",
+      "ping_after_ms": "0.059"
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q0-r2-20261227T013556",
+      "service": "sensor2",
+      "profile": "P0",
+      "packets": "",
+      "netem_dropped": "",
+      "ping_before_ms": "0.053",
+      "ping_during_ms": "0.054",
+      "ping_after_ms": "0.054"
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q0-r3-20261227T013556",
+      "service": "sensor1",
+      "profile": "P2",
+      "packets": "137",
+      "netem_dropped": "2",
+      "ping_before_ms": "0.050",
+      "ping_during_ms": "50.116",
+      "ping_after_ms": "0.054"
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q0-r3-20261227T013556",
+      "service": "sensor2",
+      "profile": "P2",
+      "packets": "137",
+      "netem_dropped": "2",
+      "ping_before_ms": "0.046",
+      "ping_during_ms": "50.072",
+      "ping_after_ms": "0.055"
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q1-r3-20261227T013556",
+      "service": "sensor1",
+      "profile": "P2",
+      "packets": "253",
+      "netem_dropped": "3",
+      "ping_before_ms": "0.049",
+      "ping_during_ms": "50.168",
+      "ping_after_ms": "0.054"
+    },
+    {
+      "exp_id": "g02-mqtt-P2-q1-r3-20261227T013556",
+      "service": "sensor2",
+      "profile": "P2",
+      "packets": "254",
+      "netem_dropped": "5",
+      "ping_before_ms": "0.051",
+      "ping_during_ms": "50.107",
+      "ping_after_ms": "0.056"
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q0-r3-20261227T013556",
+      "service": "sensor1",
+      "profile": "P0",
+      "packets": "",
+      "netem_dropped": "",
+      "ping_before_ms": "0.050",
+      "ping_during_ms": "0.052",
+      "ping_after_ms": "0.056"
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q0-r3-20261227T013556",
+      "service": "sensor2",
+      "profile": "P0",
+      "packets": "",
+      "netem_dropped": "",
+      "ping_before_ms": "0.050",
+      "ping_during_ms": "0.046",
+      "ping_after_ms": "0.055"
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q1-r3-20261227T013556",
+      "service": "sensor1",
+      "profile": "P0",
+      "packets": "",
+      "netem_dropped": "",
+      "ping_before_ms": "0.053",
+      "ping_during_ms": "0.053",
+      "ping_after_ms": "0.052"
+    },
+    {
+      "exp_id": "g02-mqtt-P0-q1-r3-20261227T013556",
+      "service": "sensor2",
+      "profile": "P0",
+      "packets": "",
+      "netem_dropped": "",
+      "ping_before_ms": "0.054",
+      "ping_during_ms": "0.055",
+      "ping_after_ms": "0.053"
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q0-r3-20261227T013556",
+      "service": "sensor1",
+      "profile": "P1",
+      "packets": "138",
+      "netem_dropped": "0",
+      "ping_before_ms": "0.043",
+      "ping_during_ms": "50.083",
+      "ping_after_ms": "0.050"
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q0-r3-20261227T013556",
+      "service": "sensor2",
+      "profile": "P1",
+      "packets": "138",
+      "netem_dropped": "0",
+      "ping_before_ms": "0.056",
+      "ping_during_ms": "50.203",
+      "ping_after_ms": "0.055"
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q1-r3-20261227T013556",
+      "service": "sensor1",
+      "profile": "P1",
+      "packets": "254",
+      "netem_dropped": "0",
+      "ping_before_ms": "0.061",
+      "ping_during_ms": "50.136",
+      "ping_after_ms": "0.059"
+    },
+    {
+      "exp_id": "g02-mqtt-P1-q1-r3-20261227T013556",
+      "service": "sensor2",
+      "profile": "P1",
+      "packets": "254",
+      "netem_dropped": "0",
+      "ping_before_ms": "0.050",
+      "ping_during_ms": "50.096",
+      "ping_after_ms": "0.052"
+    }
+  ],
+  "hypotheses": {
+    "H1": {
+      "supported": true,
+      "criteria": [
+        {
+          "id": "H1a",
+          "text": "P1 − P0 medyan farkı 45–60 ms",
+          "observed": "49.86 ms",
+          "met": true
+        },
+        {
+          "id": "H1b",
+          "text": "P2 ile P1 medyanlarının mutlak farkı < 10 ms",
+          "observed": "+0.12 ms",
+          "met": true
+        },
+        {
+          "id": "H1c",
+          "text": "P2 ile P1 p95 değerlerinin mutlak farkı < 10 ms",
+          "observed": "+0.16 ms",
+          "met": true
+        },
+        {
+          "id": "H1d",
+          "text": "P2 − P1 en yüksek süre farkı ≥ 150 ms",
+          "observed": "+216.49 ms",
+          "met": true
+        },
+        {
+          "id": "H1e",
+          "text": "Bütün tekrarlarda başarı %100",
+          "observed": "en düşük %100.00",
+          "met": true
+        }
+      ]
+    },
+    "H2": {
+      "supported": true,
+      "criteria": [
+        {
+          "id": "H2a",
+          "text": "P2 teslim oranı iki QoS'ta da ≥ %99",
+          "observed": "QoS 0: %100.00, QoS 1: %100.00",
+          "met": true
+        },
+        {
+          "id": "H2b",
+          "text": "P2 teslim farkı (QoS 1 − QoS 0) < 0,5 puan",
+          "observed": "+0.00 puan",
+          "met": true
+        },
+        {
+          "id": "H2c",
+          "text": "P2'de iki QoS'ta da > 200 ms mesaj var",
+          "observed": "QoS 0: 10, QoS 1: 6 mesaj",
+          "met": true
+        },
+        {
+          "id": "H2d",
+          "text": "P1'de > 200 ms mesaj yok",
+          "observed": "QoS 0: 0, QoS 1: 0 mesaj",
+          "met": true
+        }
+      ]
+    }
+  },
+  "manifests": {
+    "http": {
+      "batch": "20261227T013050",
+      "kind": "http",
+      "started_at": "2026-12-27T01:30:50+03:00",
+      "group_id": "g02",
+      "kernel": "Linux 6.8.0-163-generic",
+      "os": "Ubuntu 22.04.5 LTS",
+      "docker_engine": "29.10.2",
+      "compose": "5.8.1",
+      "tc": "tc utility, iproute2-6.1.0, libbpf 1.1.2",
+      "git_commit": "35f113b1ce76be253d0d844c4eca274430707c52",
+      "git_dirty": true,
+      "scripts_sha256": "bee8a61ab9fe20aa106c88f99f88182077befb90bccaf826e16a078599a487a2",
+      "hypotheses_sha256": "c58a9898a143dfb5351bcf8ec2185c12d3e22fc6d3306348da03ec27fa2bc366",
+      "profiles": {
+        "P0": "netem yok",
+        "P1": "delay 50ms",
+        "P2": "delay 50ms loss 1%"
+      },
+      "netem_services": "client1",
+      "parameters": {
+        "path": "/ping",
+        "http_version": "HTTP/1.1",
+        "connection": "koşu başına tek kalıcı bağlantı",
+        "warmup": 10,
+        "count": 100,
+        "interval_ms": 200,
+        "timeout_s": 5
+      },
+      "images": [
+        {
+          "container": "smartcampus-app1-1",
+          "image": "smartcampus/app:1.0",
+          "id": "sha256:fdb1aef39bbfd38e9286a11e13e9e2841b9011595b5668c6f999b0057aa0bf2b"
+        },
+        {
+          "container": "smartcampus-app2-1",
+          "image": "smartcampus/app:1.0",
+          "id": "sha256:fdb1aef39bbfd38e9286a11e13e9e2841b9011595b5668c6f999b0057aa0bf2b"
+        },
+        {
+          "container": "smartcampus-broker-1",
+          "image": "eclipse-mosquitto:2.0.20",
+          "id": "sha256:21421af7b32bf9ce508e9090c8eb13bb81f410ca778dc205506180a6f862d0eb"
+        },
+        {
+          "container": "smartcampus-client1-1",
+          "image": "smartcampus/client:1.0",
+          "id": "sha256:831802ba5d9bff18fde90b1db9cae2d4e2dde807a5889a91a73c2b4168edb54b"
+        },
+        {
+          "container": "smartcampus-client2-1",
+          "image": "smartcampus/client:1.0",
+          "id": "sha256:831802ba5d9bff18fde90b1db9cae2d4e2dde807a5889a91a73c2b4168edb54b"
+        },
+        {
+          "container": "smartcampus-collector-1",
+          "image": "smartcampus/iot:1.0",
+          "id": "sha256:8c3faaa9e3ce1f34933f6e62b4578991a6cc299ff0facd286667d40452f2a5ee"
+        },
+        {
+          "container": "smartcampus-proxy-1",
+          "image": "caddy:2.8.4-alpine",
+          "id": "sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17"
+        },
+        {
+          "container": "smartcampus-sensor1-1",
+          "image": "smartcampus/iot:1.0",
+          "id": "sha256:8c3faaa9e3ce1f34933f6e62b4578991a6cc299ff0facd286667d40452f2a5ee"
+        },
+        {
+          "container": "smartcampus-sensor2-1",
+          "image": "smartcampus/iot:1.0",
+          "id": "sha256:8c3faaa9e3ce1f34933f6e62b4578991a6cc299ff0facd286667d40452f2a5ee"
+        }
+      ]
+    },
+    "mqtt": {
+      "batch": "20261227T013556",
+      "kind": "mqtt",
+      "started_at": "2026-12-27T01:35:57+03:00",
+      "group_id": "g02",
+      "kernel": "Linux 6.8.0-163-generic",
+      "os": "Ubuntu 22.04.5 LTS",
+      "docker_engine": "29.10.2",
+      "compose": "5.8.1",
+      "tc": "tc utility, iproute2-6.1.0, libbpf 1.1.2",
+      "git_commit": "35f113b1ce76be253d0d844c4eca274430707c52",
+      "git_dirty": true,
+      "scripts_sha256": "01ba26a47e4603846f11bfc1a111e676b9e15c86e029299e954be8f25db8f5ec",
+      "hypotheses_sha256": "c58a9898a143dfb5351bcf8ec2185c12d3e22fc6d3306348da03ec27fa2bc366",
+      "profiles": {
+        "P0": "netem yok",
+        "P1": "delay 50ms",
+        "P2": "delay 50ms loss 1%"
+      },
+      "netem_services": "sensor1 sensor2",
+      "parameters": {
+        "count_per_sensor": 120,
+        "interval_s": 1,
+        "drain_s": 15,
+        "subscribe_qos": 1,
+        "retain": false,
+        "clean_start": true,
+        "session_expiry_s": 0,
+        "seeds": {
+          "sensor1": 101,
+          "sensor2": 202
+        }
+      },
+      "images": [
+        {
+          "container": "smartcampus-app1-1",
+          "image": "smartcampus/app:1.0",
+          "id": "sha256:fdb1aef39bbfd38e9286a11e13e9e2841b9011595b5668c6f999b0057aa0bf2b"
+        },
+        {
+          "container": "smartcampus-app2-1",
+          "image": "smartcampus/app:1.0",
+          "id": "sha256:fdb1aef39bbfd38e9286a11e13e9e2841b9011595b5668c6f999b0057aa0bf2b"
+        },
+        {
+          "container": "smartcampus-broker-1",
+          "image": "eclipse-mosquitto:2.0.20",
+          "id": "sha256:21421af7b32bf9ce508e9090c8eb13bb81f410ca778dc205506180a6f862d0eb"
+        },
+        {
+          "container": "smartcampus-client1-1",
+          "image": "smartcampus/client:1.0",
+          "id": "sha256:831802ba5d9bff18fde90b1db9cae2d4e2dde807a5889a91a73c2b4168edb54b"
+        },
+        {
+          "container": "smartcampus-client2-1",
+          "image": "smartcampus/client:1.0",
+          "id": "sha256:831802ba5d9bff18fde90b1db9cae2d4e2dde807a5889a91a73c2b4168edb54b"
+        },
+        {
+          "container": "smartcampus-collector-1",
+          "image": "smartcampus/iot:1.0",
+          "id": "sha256:8c3faaa9e3ce1f34933f6e62b4578991a6cc299ff0facd286667d40452f2a5ee"
+        },
+        {
+          "container": "smartcampus-proxy-1",
+          "image": "caddy:2.8.4-alpine",
+          "id": "sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17"
+        },
+        {
+          "container": "smartcampus-sensor1-1",
+          "image": "smartcampus/iot:1.0",
+          "id": "sha256:8c3faaa9e3ce1f34933f6e62b4578991a6cc299ff0facd286667d40452f2a5ee"
+        },
+        {
+          "container": "smartcampus-sensor2-1",
+          "image": "smartcampus/iot:1.0",
+          "id": "sha256:8c3faaa9e3ce1f34933f6e62b4578991a6cc299ff0facd286667d40452f2a5ee"
+        }
+      ]
+    }
+  }
+}
