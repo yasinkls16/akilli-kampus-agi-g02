@@ -110,7 +110,26 @@ Tek bir koşuyu canlı göstermek için matrisin bir bölümü seçilebilir. Bu 
 
 Ham veriler `results/raw/http/<grup>/` ve `results/raw/mqtt/<grup>/` altındadır. MQTT koşularında `*_sensorN.jsonl` göndericinin, `*_received.csv` collector'ın kaydıdır. `manifest.json` ortamı ve parametreleri, `netem.csv` ping ve düşen paket sayılarını tutar. Ham `tc` ve `ping` çıktıları `evidence/netem/` altındadır.
 
-## Komutlar (Görev 1–7)
+## Sunucu kesintisi (failover) ve final paketleme (Görev 8 ve 10)
+
+Servisler `./scripts/up.sh` ile çalışırken `app1` kesinti/toparlanma deneyi, analiz, final kabul kontrolü ve teslim paketi sırasıyla çalıştırılır:
+
+```bash
+./scripts/exp_failover.sh                                  # 3 tekrar × 90 s (t=30 s stop, t=60 s start) → results/raw/failover/
+runtime/venv/bin/python scripts/analyze_failover.py        # results/summary/failover_* ve results/figures/failover_timeline.png
+./scripts/tests/06_final_check.sh                          # statik, güvenlik, kanıt, birim ve canlı 01..05 kabul testleri
+./scripts/package.sh                                       # sırları dışlayıp doğrulanmış teslim zip + .sha256 → dist/
+```
+
+Canlı gösterim veya ara kontrol için kısmi seçenekler resmî veriyi bozmaz:
+
+```bash
+./scripts/exp_failover.sh --repeats 1 --stop-at 15 --start-at 30 --duration 45   # runtime/demo/failover/ altına yazar
+./scripts/tests/06_final_check.sh --static-only --skip-pdf                       # Docker ve PDF olmadan ara kontrol
+./scripts/package.sh --allow-missing-pdf --dry-run                               # dahil/hariç dosya önizlemesi
+```
+
+## Komutlar (Görev 1–10)
 
 | Komut | Görev | Ne yapar |
 |---|---|---|
@@ -128,6 +147,10 @@ Ham veriler `results/raw/http/<grup>/` ve `results/raw/mqtt/<grup>/` altındadı
 | `./scripts/exp_mqtt.sh` | 6–7 | MQTT deney matrisi (18 koşu) → `results/raw/mqtt/`, `evidence/netem/` |
 | `./scripts/netem.sh apply\|custom\|show\|clear <servis> ...` | 7 | `client1`, `sensor1` veya `sensor2` çıkışına netem profili uygular, gösterir, kaldırır |
 | `scripts/analyze.py`, `scripts/report.py` | 6 | Ham veriden tablo, grafik ve hipotez ölçütleri; rapor bloklarını günceller |
+| `./scripts/exp_failover.sh` | 8 | 3 tekrarlı `app1` kesinti/toparlanma deneyi → `results/raw/failover/`, `evidence/failover/` |
+| `scripts/analyze_failover.py` | 8 | Failover dönem analizi, toparlanma süresi özeti ve `failover_timeline.png` grafiği |
+| `./scripts/tests/06_final_check.sh` | 10 | Statik güvenlik/sır taraması, kanıt/birim kontrolleri ve canlı `01`–`05` kabul süitleri |
+| `./scripts/package.sh` | 10 | Sırları dışlayarak teslim `.zip` paketi ve `.sha256` özetini üretir ve doğrular |
 
 ## Dosya Yapısı (Mevcut Dosyalar)
 
@@ -164,14 +187,20 @@ scripts/exp_lib.sh            iki deneyin ortak akışı: ping, qdisc kaydı, te
 scripts/http_measure.py       client1 içinde çalışan HTTP/1.1 ölçüm aracı
 scripts/analyze.py            ham veri → results/summary/ ve results/figures/
 scripts/report.py             özet sayılar → docs/rapor-bolum-6-7.md
+scripts/exp_failover.sh       app1 kesinti/toparlanma (failover) deney betiği
+scripts/failover_probe.py     client1 içinde çalışan 1 Hz HTTPS/1.1 failover ölçüm aracı
+scripts/analyze_failover.py   failover ham verisi → özet tablolar ve failover_timeline.png
+scripts/tests/06_final_check.sh final kabul, sır taraması ve tüm test süitlerinin doğrulaması
+scripts/package.sh, package_zip.py sırları dışlayan teslim zip paketleyici ve doğrulayıcı
 scripts/requirements-analysis.txt grafik kütüphanesinin sabit sürümü
-scripts/tests/test_analyze.py, test_http_measure.py  ölçüm ve analiz birim testleri
-evidence/                     sürüm, ağ inceleme ve test kanıtları (.gitkeep)
+scripts/tests/test_analyze.py, test_http_measure.py, test_failover.py, test_package.py  birim testleri
+evidence/                     sürüm, ağ inceleme, failover ve test kanıtları (.gitkeep)
 evidence/netem/               koşu başına tc qdisc ve ping çıktıları
-results/raw/                  ham ölçüm verileri (http/, mqtt/)
-results/summary/              analyze.py tabloları ve summary.json
+results/raw/                  ham ölçüm verileri (http/, mqtt/, failover/)
+results/summary/              analyze.py ve analyze_failover.py özet tabloları/JSON'ları
 results/figures/              açıklamalı grafikler
 runtime/                      YEREL üretilen güven sertifikaları ve sırlar (.gitignore ile hariç)
+dist/                         YEREL üretilen teslim zip ve sha256 çıktıları (.gitignore ile hariç)
 ```
 
 ## Ekip İş Bölümü ve Yol Haritası
@@ -182,7 +211,7 @@ Proje modülleri 5 parçalık iş bölümüyle ayrı özellik dallarında geliş
 2. **Web Hizmeti, TLS ve DNS/Trafik Analizi (Görev 3–4 — main ile birleştirildi):** Ters vekil (Caddy) yapılandırması ile HTTPS sonlandırma ve yük dağıtımı, iki web uygulaması örneği (`app1`, `app2`), gömülü DNS çözümleme ve trafik yakalama (PCAP) doğrulamaları.
 3. **IoT / MQTT Güvenliği, Sensör Senaryosu ve Hipotezler (Görev 5 ve 9 — uygulama ve canlı güvenlik testleri tamamlandı):** Yerel CA ve sertifika/parola üretimi, Mosquitto TLS ve ACL yapılandırması, sensör ve veri toplayıcı servisleri, güvenlik testleri, özgün senaryo ve iki deney öncesi hipotez. Çalışma belgeleri yerel olarak tutulur; deney sonuçları ölçülüp incelendikçe paylaşılır.
 4. **Ağ Bozulması, Deneyler ve Veri Analizi (Görev 6–7 — ölçümler ve analiz tamamlandı):** `tc netem` P0/P1/P2 profilleri, HTTP ve MQTT deney matrisleri, ham ölçümler, grafikler ve hipotez sonuçlarının yorumlanması. MQTT için 3. kişinin veri sözleşmesi kullanılır.
-5. **Sunucu Kesintisi ve Final Paketleme (Görev 8 ve 10 — planlanan):** app1 kesinti/toparlanma deneyi, final rapor, kabul kontrolü, teslim paketi ve video. Her kişi kendi rapor/video bölümünü sağlar; sonuç değerlendirmesi 3. ve 4. kişinin birlikte doğruladığı ölçümlere dayanır.
+5. **Sunucu Kesintisi ve Final Paketleme (Görev 8 ve 10 — betikler ve testler hazır; canlı ölçüm ve final rapor bekleniyor):** `exp_failover.sh`, `analyze_failover.py`, `06_final_check.sh` ve `package.sh` ile birim testleri eklendi. Canlı 3 tekrarlı `app1` kesinti/toparlanma ölçümü, rapor Bölüm 8, `rapor.pdf`, canlı final kabul ve teslim paketi/video tamamlanacaktır. Her kişi kendi rapor/video bölümünü sağlar; sonuç değerlendirmesi 3. ve 4. kişinin birlikte doğruladığı ölçümlere dayanır.
 
 Görev 5'in broker, sensör, collector ve MQTT güvenlik testleri eklenmiştir. Yalıtılmış Linux test kopyasında iki ardışık canlı MQTT kabul koşusu 22 PASS / 0 FAIL vermiştir. Seçilmiş sır denetimli loglar ve 140 satırlık temel CSV `evidence/tests/mqtt-phase5/` ve `results/raw/` altındadır. 900 istekli HTTP ve 18 koşuluk MQTT ağ bozulması deneyleri ile hipotez sonuçları [rapor Bölüm 6–7 taslağındadır](docs/rapor-bolum-6-7.md).
 
