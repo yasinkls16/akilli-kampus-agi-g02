@@ -84,6 +84,7 @@ REQUIRED_FILES=(
   scripts/analyze_failover.py
   scripts/report.py
   scripts/package.sh
+  scripts/package_zip.py
   scripts/tests/01_http_tls.sh
   scripts/tests/02_dns.sh
   scripts/tests/03_isolation.sh
@@ -258,7 +259,7 @@ else
 fi
 
 # Python birim testleri
-for test_file in scripts/tests/test_analyze.py scripts/tests/test_http_measure.py scripts/tests/test_failover.py; do
+for test_file in scripts/tests/test_analyze.py scripts/tests/test_http_measure.py scripts/tests/test_failover.py scripts/tests/test_package.py; do
   if "$PY" -m unittest "$test_file" >/dev/null 2>&1; then
     pass "Birim testi geçti: $test_file"
   else
