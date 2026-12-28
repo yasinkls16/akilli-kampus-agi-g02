@@ -8,6 +8,7 @@ Bu depo, Bilgisayar Ağları dersi (2026-2027) proje çalışması kapsamında t
 - MQTT sera sensörleri ve deney komutu: **[docs/mqtt-sensors.md](docs/mqtt-sensors.md)**
 - MQTT güvenlik kabul testleri: **[docs/mqtt-security-tests.md](docs/mqtt-security-tests.md)**
 - Ağ bozulması deneyleri, rapor Bölüm 6–7 taslağı: **[docs/rapor-bolum-6-7.md](docs/rapor-bolum-6-7.md)**, hipotezler: **[docs/deney-hipotezleri.md](docs/deney-hipotezleri.md)**, video akışı: **[docs/video-gorev-6-7.md](docs/video-gorev-6-7.md)**
+- Sunucu kesintisi (failover) deney sonuçları ve rapor Bölüm 8 taslağı: **[docs/rapor-bolum-8.md](docs/rapor-bolum-8.md)**
 - MQTT rapor Bölüm 5 taslağı ve ekip devri: **[docs/mqtt.md](docs/mqtt.md)**, **[contributions.md](contributions.md)**
 
 ## Amaç
@@ -211,7 +212,7 @@ Proje modülleri 5 parçalık iş bölümüyle ayrı özellik dallarında geliş
 2. **Web Hizmeti, TLS ve DNS/Trafik Analizi (Görev 3–4 — main ile birleştirildi):** Ters vekil (Caddy) yapılandırması ile HTTPS sonlandırma ve yük dağıtımı, iki web uygulaması örneği (`app1`, `app2`), gömülü DNS çözümleme ve trafik yakalama (PCAP) doğrulamaları.
 3. **IoT / MQTT Güvenliği, Sensör Senaryosu ve Hipotezler (Görev 5 ve 9 — uygulama ve canlı güvenlik testleri tamamlandı):** Yerel CA ve sertifika/parola üretimi, Mosquitto TLS ve ACL yapılandırması, sensör ve veri toplayıcı servisleri, güvenlik testleri, özgün senaryo ve iki deney öncesi hipotez. Çalışma belgeleri yerel olarak tutulur; deney sonuçları ölçülüp incelendikçe paylaşılır.
 4. **Ağ Bozulması, Deneyler ve Veri Analizi (Görev 6–7 — ölçümler ve analiz tamamlandı):** `tc netem` P0/P1/P2 profilleri, HTTP ve MQTT deney matrisleri, ham ölçümler, grafikler ve hipotez sonuçlarının yorumlanması. MQTT için 3. kişinin veri sözleşmesi kullanılır.
-5. **Sunucu Kesintisi ve Final Paketleme (Görev 8 ve 10 — betikler ve testler hazır; canlı ölçüm ve final rapor bekleniyor):** `exp_failover.sh`, `analyze_failover.py`, `06_final_check.sh` ve `package.sh` ile birim testleri eklendi. Canlı 3 tekrarlı `app1` kesinti/toparlanma ölçümü, rapor Bölüm 8, `rapor.pdf`, canlı final kabul ve teslim paketi/video tamamlanacaktır. Her kişi kendi rapor/video bölümünü sağlar; sonuç değerlendirmesi 3. ve 4. kişinin birlikte doğruladığı ölçümlere dayanır.
+5. **Sunucu Kesintisi ve Final Paketleme (Görev 8 ve 10 — failover ölçümü, Bölüm 8, canlı kabul ve paketleme doğrulandı; `rapor.pdf` ve video bekleniyor):** `exp_failover.sh`, `analyze_failover.py`, `06_final_check.sh` ve `package.sh` ile 3 tekrarlı gerçek `app1` kesinti/toparlanma ölçümü (270/270 başarılı, 0 hata, ortalama 2,25 s toparlanma), [Bölüm 8 taslağı](docs/rapor-bolum-8.md), canlı final kabul (**30 PASS / 0 FAIL**) ve sır denetimli paketleme tamamlandı. Final `rapor.pdf` birleştirme ve video kaydı sonrası teslim paketi yeniden üretilecektir. Her kişi kendi rapor/video bölümünü sağlar; sonuç değerlendirmesi 3. ve 4. kişinin birlikte doğruladığı ölçümlere dayanır.
 
 Görev 5'in broker, sensör, collector ve MQTT güvenlik testleri eklenmiştir. Yalıtılmış Linux test kopyasında iki ardışık canlı MQTT kabul koşusu 22 PASS / 0 FAIL vermiştir. Seçilmiş sır denetimli loglar ve 140 satırlık temel CSV `evidence/tests/mqtt-phase5/` ve `results/raw/` altındadır. 900 istekli HTTP ve 18 koşuluk MQTT ağ bozulması deneyleri ile hipotez sonuçları [rapor Bölüm 6–7 taslağındadır](docs/rapor-bolum-6-7.md).
 
