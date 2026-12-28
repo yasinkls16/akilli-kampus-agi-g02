@@ -1,0 +1,16 @@
+{
+  "exp_id": "g02-failover-r2-20261228T222151",
+  "repeat": 2,
+  "target_service": "app1",
+  "run_start_iso": "2026-12-28T22:23:23+03:00",
+  "run_start_at": 1798485803.282945149,
+  "stop_cmd_at": 1798485833.285906196,
+  "stop_done_at": 1798485833.563561658,
+  "start_cmd_at": 1798485863.285816768,
+  "start_done_at": 1798485863.519276821,
+  "app1_healthy_at": 1798485868.949253842,
+  "run_end_at": 1798485892.566827556,
+  "stop_at_s": 30,
+  "start_at_s": 60,
+  "duration_s": 90
+}

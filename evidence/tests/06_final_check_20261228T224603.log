@@ -1,0 +1,454 @@
+   2026-12-28T22:46:03+03:00 — log: evidence/tests/06_final_check_20261228T224603.log
+
+[1;34m== 1. Proje dosyaları, mimari güvenlik ve sır sızıntısı[0m
+[1;32m[PASS][0m Tüm zorunlu kaynak, yapılandırma ve betik dosyaları mevcut (38 dosya)
+[1;32m[PASS][0m compose.yaml: backend internal:true ve proxy+broker ip_forward=0 tanımlı
+[1;32m[PASS][0m Caddyfile: TLS, round_robin, aktif ve pasif sağlık kontrolleri tanımlı
+[1;32m[PASS][0m mosquitto.conf: 8883/TLS, anonim kapalı, parola ve ACL tanımlı
+[1;32m[PASS][0m Tüm kabuk betikleri LF satır sonu kullanıyor
+[1;32m[PASS][0m scripts/ ve src/ içinde güvensiz curl (-k / --insecure) kullanımı yok
+[1;32m[PASS][0m Git takip listesinde sır, özel anahtar veya yasaklı dosya yok
+
+[1;34m== 2. Kanıtlar, deney sonuçları, tutarlılık ve birim testleri[0m
+[1;32m[PASS][0m Dosya mevcut: evidence/versions.txt
+[1;32m[PASS][0m Dosya mevcut: evidence/network/ip_plan.md
+[1;32m[PASS][0m DNS ve portal PCAP kanıtları mevcut
+[1;32m[PASS][0m Görev 6–7 tüm özet tabloları ve grafikleri mevcut
+[1;32m[PASS][0m docs/rapor-bolum-6-7.md özet veriyle uyumlu (report.py --check)
+[1;32m[PASS][0m Görev 8 failover özetleri (3 tekrar, app1 toparlandı) ve grafiği doğrulandı
+   rapor.pdf kontrolü --skip-pdf ile atlandı
+[1;32m[PASS][0m Birim testi geçti: scripts/tests/test_analyze.py
+[1;32m[PASS][0m Birim testi geçti: scripts/tests/test_http_measure.py
+[1;32m[PASS][0m Birim testi geçti: scripts/tests/test_failover.py
+[1;32m[PASS][0m Birim testi geçti: scripts/tests/test_package.py
+[1;32m[PASS][0m IoT birim testleri geçti (src/iot/test_*.py)
+[1;32m[PASS][0m Kabuk regresyon testi geçti: scripts/tests/test_network_helpers.sh
+[1;32m[PASS][0m Kabuk regresyon testi geçti: scripts/tests/test_setup_mock.sh
+[1;32m[PASS][0m Kabuk regresyon testi geçti: scripts/tests/test_up_mock.sh
+
+[1;34m== 3. Canlı Docker ortamı ve kabul testleri (01..05)[0m
+[1;32m[PASS][0m docker compose config geçerli
+[1;32m[PASS][0m Tüm 9 servis çalışır durumda
+[1;32m[PASS][0m Sağlık kontrolü olan servisler healthy (proxy, app1, app2, collector)
+[1;32m[PASS][0m runtime/trust/caddy-root.crt geçerli X.509 sertifikası
+
+[1;34m== Çalıştırılıyor: scripts/tests/01_http_tls.sh[0m
+   2026-12-28T22:46:10+03:00 — log: evidence/tests/01_http_tls_20261228T224610.log
+curl: (60) SSL certificate problem: unable to get local issuer certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+[PASS] Yerel CA olmadan sertifika reddedildi
+depth=2 CN = Caddy Local Authority - 2026 ECC Root
+verify return:1
+depth=1 CN = Caddy Local Authority - ECC Intermediate
+verify return:1
+depth=0 
+verify return:1
+DONE
+subject=
+issuer=CN = Caddy Local Authority - ECC Intermediate
+notBefore=Dec 28 19:19:56 2026 GMT
+notAfter=Dec 29 07:19:56 2026 GMT
+X509v3 Subject Alternative Name: critical
+    DNS:portal.g02.test
+sha256 Fingerprint=93:EB:51:C4:53:BF:82:1C:AF:A9:F7:FB:E8:7D:18:53:6A:7B:A1:96:BC:A2:66:6B:D6:E7:52:70:D7:44:9D:AA
+[PASS] CA zinciri ve portal.g02.test adı doğrulandı
+   client1 GET / → HTTP 200, X-Instance: app1, {"instance": "app1", "message": "Akıllı Kampüs"}
+[PASS] HTTP 200, örnek kimliği, yanıt ve round_robin
+   client1 GET / → HTTP 200, X-Instance: app2, {"instance": "app2", "message": "Akıllı Kampüs"}
+[PASS] HTTP 200, örnek kimliği, yanıt ve round_robin
+   client1 GET /health → HTTP 200, X-Instance: app1, {"instance": "app1", "message": "ok"}
+[PASS] HTTP 200, örnek kimliği, yanıt ve round_robin
+   client1 GET /health → HTTP 200, X-Instance: app2, {"instance": "app2", "message": "ok"}
+[PASS] HTTP 200, örnek kimliği, yanıt ve round_robin
+   client1 GET /ping → HTTP 200, X-Instance: app1, {"instance": "app1", "message": "pong"}
+[PASS] HTTP 200, örnek kimliği, yanıt ve round_robin
+   client1 GET /ping → HTTP 200, X-Instance: app2, {"instance": "app2", "message": "pong"}
+[PASS] HTTP 200, örnek kimliği, yanıt ve round_robin
+   client2 GET / → HTTP 200, X-Instance: app1, {"instance": "app1", "message": "Akıllı Kampüs"}
+[PASS] HTTP 200, örnek kimliği, yanıt ve round_robin
+   client2 GET / → HTTP 200, X-Instance: app2, {"instance": "app2", "message": "Akıllı Kampüs"}
+[PASS] HTTP 200, örnek kimliği, yanıt ve round_robin
+   client2 GET /health → HTTP 200, X-Instance: app1, {"instance": "app1", "message": "ok"}
+[PASS] HTTP 200, örnek kimliği, yanıt ve round_robin
+   client2 GET /health → HTTP 200, X-Instance: app2, {"instance": "app2", "message": "ok"}
+[PASS] HTTP 200, örnek kimliği, yanıt ve round_robin
+   client2 GET /ping → HTTP 200, X-Instance: app1, {"instance": "app1", "message": "pong"}
+[PASS] HTTP 200, örnek kimliği, yanıt ve round_robin
+   client2 GET /ping → HTTP 200, X-Instance: app2, {"instance": "app2", "message": "pong"}
+[PASS] HTTP 200, örnek kimliği, yanıt ve round_robin
+
+Sonuç: 14 PASS, 0 FAIL
+[1;32m[PASS][0m Kabul testi geçti: scripts/tests/01_http_tls.sh
+
+[1;34m== Çalıştırılıyor: scripts/tests/02_dns.sh[0m
+   2026-12-28T22:46:15+03:00 — log: evidence/tests/02_dns_20261228T224615.log
+   proxy campus_users IP: 10.77.10.10
+# Generated by Docker Engine.
+# This file can be edited; Docker Engine will not make further changes once it
+# has been modified.
+
+nameserver 127.0.0.11
+options ndots:0
+
+# Based on host file: '/etc/resolv.conf' (internal resolver)
+# ExtServers: [host(192.168.65.7)]
+# Overrides: []
+# Option ndots from: internal
+
+; <<>> DiG 9.18.49-1~deb12u3-Debian <<>> @127.0.0.11 +time=3 +tries=1 portal.g02.test. SOA
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 55319
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 0
+
+;; QUESTION SECTION:
+;portal.g02.test.		IN	SOA
+
+;; Query time: 55 msec
+;; SERVER: 127.0.0.11#53(127.0.0.11) (UDP)
+;; WHEN: Mon Dec 28 19:46:15 UTC 2026
+;; MSG SIZE  rcvd: 33
+
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 33973
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
+
+;; ANSWER SECTION:
+portal.g02.test.	600	IN	A	10.77.10.10
+[PASS] portal.g02.test → 10.77.10.10
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 23682
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 0
+
+;; ANSWER SECTION:
+proxy.			600	IN	A	10.77.10.10
+[PASS] proxy → 10.77.10.10
+   $ dx app1 python -c import socket,sys; ip=socket.gethostbyname(sys.argv[1]); print(ip); sys.exit(ip!=sys.argv[2]) app1 10.77.30.11
+10.77.30.11
+[PASS] backend içinde app1 çözülüyor
+;; communications error to 127.0.0.11#53: timed out
+;; no servers could be reached
+[PASS] users içinde app1 çözülmedi; ağ üyeliği yok (Docker DNS zaman aşımı, NXDOMAIN değil)
+   $ dx app1 python -c import socket,sys; ip=socket.gethostbyname(sys.argv[1]); print(ip); sys.exit(ip!=sys.argv[2]) app2 10.77.30.12
+10.77.30.12
+[PASS] backend içinde app2 çözülüyor
+;; communications error to 127.0.0.11#53: timed out
+;; no servers could be reached
+[PASS] users içinde app2 çözülmedi; ağ üyeliği yok (Docker DNS zaman aşımı, NXDOMAIN değil)
+
+Sonuç: 6 PASS, 0 FAIL
+[1;32m[PASS][0m Kabul testi geçti: scripts/tests/02_dns.sh
+
+[1;34m== Çalıştırılıyor: scripts/tests/03_isolation.sh[0m
+   2026-12-28T22:46:30+03:00 — log: evidence/tests/03_isolation_20261228T224630.log
+
+== Ön koşullar: Docker, kaynaklar, araçlar ve izinli yollar
+   $ docker info --format {{.ServerVersion}}
+29.10.2
+[PASS] Docker motoru erişilebilir
+   $ test -n 7950326304beacb15f0d2fc292dc40a934e7b9e13a10623f1d401728788f2586
+[PASS] proxy çalışıyor
+   $ test -n 531914c22b4f060e7818b2ff346e3397876548d0eadfc288bc25486ef4e502ef
+[PASS] app1 çalışıyor
+   $ test -n 6de7148f136e7b82f12de599a049e1337f53e3a8b884025321a181cfa5b96b50
+[PASS] app2 çalışıyor
+   $ test -n a834e6862ec6e1b0f9e35a64d7a1505d8217ddea9e1266dbf873dd0df19aa1f9
+[PASS] broker çalışıyor
+   $ test -n b61ac2f35ab2b2bd556ea773363a33a4a1845942be91ddcc1f05ff2a03212456
+[PASS] client1 çalışıyor
+   $ test -n 695d7eb1236cb99429b9a0e2e599d64095d492ad74b06b41643d33f3e8af23ba
+[PASS] client2 çalışıyor
+   $ test -n 0697faf4a6a0ea05ea759741a336d6209e692d8850c880d8c54714ec2a8dace2
+[PASS] sensor1 çalışıyor
+   $ test -n 6409ea9ca2942f60f9db380e405dc17b81ab02f432f96cd70a07f28b82e126fa
+[PASS] sensor2 çalışıyor
+   $ dx proxy sh -c command -v wget >/dev/null
+[PASS] proxy içinde wget mevcut
+   $ dx client1 sh -c command -v curl >/dev/null && command -v nc >/dev/null
+[PASS] client1 içinde curl ve nc mevcut
+   $ dx client2 sh -c command -v curl >/dev/null && command -v nc >/dev/null
+[PASS] client2 içinde curl ve nc mevcut
+   $ dx sensor1 sh -c command -v curl >/dev/null && command -v nc >/dev/null
+[PASS] sensor1 içinde curl ve nc mevcut
+   $ dx sensor2 sh -c command -v curl >/dev/null && command -v nc >/dev/null
+[PASS] sensor2 içinde curl ve nc mevcut
+   $ dx proxy wget -q -O /dev/null http://10.77.30.11:8080/health
+[PASS] proxy → app1 (10.77.30.11:8080) /health
+   $ dx proxy wget -q -O /dev/null http://10.77.30.12:8080/health
+[PASS] proxy → app2 (10.77.30.12:8080) /health
+   $ dx client1 nc -z -w 3 portal.g02.test 443
+[PASS] client1 → portal.g02.test:443
+   $ dx client2 nc -z -w 3 portal.g02.test 443
+[PASS] client2 → portal.g02.test:443
+   $ dx sensor1 nc -z -w 3 broker 8883
+[PASS] sensor1 → broker:8883
+   $ dx sensor2 nc -z -w 3 broker 8883
+[PASS] sensor2 → broker:8883
+
+== Yasak 1: client → app IP adresi
+   $ http_direct client1 10.77.30.11
+curl: (28) Connection timed out after 3001 milliseconds
+ISOLATION_BLOCKED
+[PASS] client1 → app1 HTTP (10.77.30.11:8080) — beklenen çıkış kodu: 42
+   $ tcp_open client1 10.77.30.12 8080
+ISOLATION_BLOCKED
+[PASS] client1 → app2 TCP (10.77.30.12:8080) — beklenen çıkış kodu: 42
+   $ http_direct client2 10.77.30.11
+curl: (28) Connection timed out after 3007 milliseconds
+ISOLATION_BLOCKED
+[PASS] client2 → app1 HTTP (10.77.30.11:8080) — beklenen çıkış kodu: 42
+   $ tcp_open client2 10.77.30.12 8080
+ISOLATION_BLOCKED
+[PASS] client2 → app2 TCP (10.77.30.12:8080) — beklenen çıkış kodu: 42
+
+== Yasak 2: sensor → app IP adresi
+   $ http_direct sensor1 10.77.30.11
+curl: (28) Connection timed out after 3001 milliseconds
+ISOLATION_BLOCKED
+[PASS] sensor1 → app1 HTTP (10.77.30.11:8080) — beklenen çıkış kodu: 42
+   $ tcp_open sensor1 10.77.30.12 8080
+ISOLATION_BLOCKED
+[PASS] sensor1 → app2 TCP (10.77.30.12:8080) — beklenen çıkış kodu: 42
+   $ http_direct sensor2 10.77.30.11
+curl: (28) Connection timed out after 3001 milliseconds
+ISOLATION_BLOCKED
+[PASS] sensor2 → app1 HTTP (10.77.30.11:8080) — beklenen çıkış kodu: 42
+
+== Ek: segmentler arası diğer yollar
+   $ tcp_open client1 10.77.20.10 8883
+ISOLATION_BLOCKED
+[PASS] client1 → broker devices IP (10.77.20.10:8883) — beklenen çıkış kodu: 42
+   $ tcp_open client1 10.77.30.20 8883
+ISOLATION_BLOCKED
+[PASS] client1 → broker backend IP (10.77.30.20:8883) — beklenen çıkış kodu: 42
+   $ tcp_open sensor1 10.77.10.10 443
+ISOLATION_BLOCKED
+[PASS] sensor1 → proxy users IP (10.77.10.10:443) — beklenen çıkış kodu: 42
+
+== proxy ve broker IP yönlendiricisi değil
+   $ test 0 = 0
+[PASS] proxy net.ipv4.ip_forward=0 (okunan: 0)
+   $ test 0 = 0
+[PASS] broker net.ipv4.ip_forward=0 (okunan: 0)
+
+== Deneme: client1 backend'e proxy üzerinden statik rota ekler
+default via 10.77.10.1 dev eth0 
+10.77.10.0/24 dev eth0 proto kernel scope link src 10.77.10.21 
+10.77.30.0/24 via 10.77.10.10 dev eth0 
+   $ http_direct client1 10.77.30.11
+curl: (28) Connection timed out after 3001 milliseconds
+ISOLATION_BLOCKED
+[PASS] rota olsa bile client1 → app1 (proxy paket iletmez) — beklenen çıkış kodu: 42
+default via 10.77.10.1 dev eth0 
+10.77.10.0/24 dev eth0 proto kernel scope link src 10.77.10.21 
+
+Sonuç: 33 PASS, 0 FAIL
+[1;32m[PASS][0m Kabul testi geçti: scripts/tests/03_isolation.sh
+
+[1;34m== Çalıştırılıyor: scripts/tests/04_mqtt.sh[0m
+   2026-12-28T22:47:10+03:00 — log: evidence/tests/04_mqtt_20261228T224710.log
+
+== M01: iki izinli TLS yayını ve collector teslimi
+{"expected": "puback-ok", "ok": true, "connect_code": 0, "puback_code": 0, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+[PASS] M01_sensor1
+{"expected": "puback-ok", "ok": true, "connect_code": 0, "puback_code": 0, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+[PASS] M01_sensor2
+
+== M02: en az 65 saniyelik iki sensör temel akışı
+[PASS] M02_sender_0
+[PASS] M02_sender_1
+[PASS] M02_csv_sensor1
+[PASS] M02_csv_sensor2
+
+== M03-M08: kimlik ve TLS hata sınıfları
+{"expected": "auth-reject", "ok": true, "connect_code": 135, "puback_code": null, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+[PASS] M03_wrong_password
+{"expected": "auth-reject", "ok": true, "connect_code": 135, "puback_code": null, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+[PASS] M06_anonymous
+{"expected": "tls-chain", "ok": true, "connect_code": null, "puback_code": null, "tls_error": "chain", "transport_error": null, "suback_codes": null, "received": 0}
+[PASS] M07_wrong_CA
+{"expected": "tls-hostname", "ok": true, "connect_code": null, "puback_code": null, "tls_error": "hostname", "transport_error": null, "suback_codes": null, "received": 0}
+[PASS] M08_wrong_hostname
+
+== M04/M05/M10/M12: broker PUBACK ret kodu ve teslim yokluğu
+{"expected": "puback-ok", "ok": true, "connect_code": 0, "puback_code": 0, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+{"expected": "puback-denied", "ok": true, "connect_code": 0, "puback_code": 135, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+{"expected": "puback-ok", "ok": true, "connect_code": 0, "puback_code": 0, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+[PASS] M04_sensor1_cross_write
+{"expected": "puback-ok", "ok": true, "connect_code": 0, "puback_code": 0, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+{"expected": "puback-denied", "ok": true, "connect_code": 0, "puback_code": 135, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+{"expected": "puback-ok", "ok": true, "connect_code": 0, "puback_code": 0, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+[PASS] M05_collector_write
+{"expected": "puback-ok", "ok": true, "connect_code": 0, "puback_code": 0, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+{"expected": "puback-denied", "ok": true, "connect_code": 0, "puback_code": 135, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+{"expected": "puback-ok", "ok": true, "connect_code": 0, "puback_code": 0, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+[PASS] M10_sensor2_cross_write
+{"expected": "puback-denied", "ok": true, "connect_code": 0, "puback_code": 135, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+[PASS] M12_other_group
+
+== M11: yetkisiz abonelikte mesaj teslim edilmez
+{"expected": "puback-ok", "ok": true, "connect_code": 0, "puback_code": 0, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+[PASS] M11_no_read
+
+== M09: 1883 kapalı, 8883 açık
+[PASS] M09_port_1883_closed
+[PASS] M09_port_8883_open
+
+== M14: bozuk JSON reddi, sonraki izinli mesajın teslimi
+{"expected": "puback-ok", "ok": true, "connect_code": 0, "puback_code": 0, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+[PASS] M14_malformed_publish
+{"expected": "puback-ok", "ok": true, "connect_code": 0, "puback_code": 0, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+[PASS] M14_valid_after
+[PASS] M14_rejection_logged
+
+== M13: broker yeniden başlar, collector yeniden abone olur
+ Container smartcampus-broker-1 Restarting 
+ Container smartcampus-broker-1 Started 
+{"expected": "puback-ok", "ok": true, "connect_code": 0, "puback_code": 0, "tls_error": null, "transport_error": null, "suback_codes": null, "received": 0}
+[PASS] M13_reconnect
+
+== M15: ağ yalıtım regresyonu
+   2026-12-28T22:48:48+03:00 — log: evidence/tests/03_isolation_20261228T224848.log
+
+== Ön koşullar: Docker, kaynaklar, araçlar ve izinli yollar
+   $ docker info --format {{.ServerVersion}}
+29.10.2
+[PASS] Docker motoru erişilebilir
+   $ test -n 7950326304beacb15f0d2fc292dc40a934e7b9e13a10623f1d401728788f2586
+[PASS] proxy çalışıyor
+   $ test -n 531914c22b4f060e7818b2ff346e3397876548d0eadfc288bc25486ef4e502ef
+[PASS] app1 çalışıyor
+   $ test -n 6de7148f136e7b82f12de599a049e1337f53e3a8b884025321a181cfa5b96b50
+[PASS] app2 çalışıyor
+   $ test -n a834e6862ec6e1b0f9e35a64d7a1505d8217ddea9e1266dbf873dd0df19aa1f9
+[PASS] broker çalışıyor
+   $ test -n b61ac2f35ab2b2bd556ea773363a33a4a1845942be91ddcc1f05ff2a03212456
+[PASS] client1 çalışıyor
+   $ test -n 695d7eb1236cb99429b9a0e2e599d64095d492ad74b06b41643d33f3e8af23ba
+[PASS] client2 çalışıyor
+   $ test -n 0697faf4a6a0ea05ea759741a336d6209e692d8850c880d8c54714ec2a8dace2
+[PASS] sensor1 çalışıyor
+   $ test -n 6409ea9ca2942f60f9db380e405dc17b81ab02f432f96cd70a07f28b82e126fa
+[PASS] sensor2 çalışıyor
+   $ dx proxy sh -c command -v wget >/dev/null
+[PASS] proxy içinde wget mevcut
+   $ dx client1 sh -c command -v curl >/dev/null && command -v nc >/dev/null
+[PASS] client1 içinde curl ve nc mevcut
+   $ dx client2 sh -c command -v curl >/dev/null && command -v nc >/dev/null
+[PASS] client2 içinde curl ve nc mevcut
+   $ dx sensor1 sh -c command -v curl >/dev/null && command -v nc >/dev/null
+[PASS] sensor1 içinde curl ve nc mevcut
+   $ dx sensor2 sh -c command -v curl >/dev/null && command -v nc >/dev/null
+[PASS] sensor2 içinde curl ve nc mevcut
+   $ dx proxy wget -q -O /dev/null http://10.77.30.11:8080/health
+[PASS] proxy → app1 (10.77.30.11:8080) /health
+   $ dx proxy wget -q -O /dev/null http://10.77.30.12:8080/health
+[PASS] proxy → app2 (10.77.30.12:8080) /health
+   $ dx client1 nc -z -w 3 portal.g02.test 443
+[PASS] client1 → portal.g02.test:443
+   $ dx client2 nc -z -w 3 portal.g02.test 443
+[PASS] client2 → portal.g02.test:443
+   $ dx sensor1 nc -z -w 3 broker 8883
+[PASS] sensor1 → broker:8883
+   $ dx sensor2 nc -z -w 3 broker 8883
+[PASS] sensor2 → broker:8883
+
+== Yasak 1: client → app IP adresi
+   $ http_direct client1 10.77.30.11
+curl: (28) Connection timed out after 3001 milliseconds
+ISOLATION_BLOCKED
+[PASS] client1 → app1 HTTP (10.77.30.11:8080) — beklenen çıkış kodu: 42
+   $ tcp_open client1 10.77.30.12 8080
+ISOLATION_BLOCKED
+[PASS] client1 → app2 TCP (10.77.30.12:8080) — beklenen çıkış kodu: 42
+   $ http_direct client2 10.77.30.11
+curl: (28) Connection timed out after 3001 milliseconds
+ISOLATION_BLOCKED
+[PASS] client2 → app1 HTTP (10.77.30.11:8080) — beklenen çıkış kodu: 42
+   $ tcp_open client2 10.77.30.12 8080
+ISOLATION_BLOCKED
+[PASS] client2 → app2 TCP (10.77.30.12:8080) — beklenen çıkış kodu: 42
+
+== Yasak 2: sensor → app IP adresi
+   $ http_direct sensor1 10.77.30.11
+curl: (28) Connection timed out after 3001 milliseconds
+ISOLATION_BLOCKED
+[PASS] sensor1 → app1 HTTP (10.77.30.11:8080) — beklenen çıkış kodu: 42
+   $ tcp_open sensor1 10.77.30.12 8080
+ISOLATION_BLOCKED
+[PASS] sensor1 → app2 TCP (10.77.30.12:8080) — beklenen çıkış kodu: 42
+   $ http_direct sensor2 10.77.30.11
+curl: (28) Connection timed out after 3001 milliseconds
+ISOLATION_BLOCKED
+[PASS] sensor2 → app1 HTTP (10.77.30.11:8080) — beklenen çıkış kodu: 42
+
+== Ek: segmentler arası diğer yollar
+   $ tcp_open client1 10.77.20.10 8883
+ISOLATION_BLOCKED
+[PASS] client1 → broker devices IP (10.77.20.10:8883) — beklenen çıkış kodu: 42
+   $ tcp_open client1 10.77.30.20 8883
+ISOLATION_BLOCKED
+[PASS] client1 → broker backend IP (10.77.30.20:8883) — beklenen çıkış kodu: 42
+   $ tcp_open sensor1 10.77.10.10 443
+ISOLATION_BLOCKED
+[PASS] sensor1 → proxy users IP (10.77.10.10:443) — beklenen çıkış kodu: 42
+
+== proxy ve broker IP yönlendiricisi değil
+   $ test 0 = 0
+[PASS] proxy net.ipv4.ip_forward=0 (okunan: 0)
+   $ test 0 = 0
+[PASS] broker net.ipv4.ip_forward=0 (okunan: 0)
+
+== Deneme: client1 backend'e proxy üzerinden statik rota ekler
+default via 10.77.10.1 dev eth0 
+10.77.10.0/24 dev eth0 proto kernel scope link src 10.77.10.21 
+10.77.30.0/24 via 10.77.10.10 dev eth0 
+   $ http_direct client1 10.77.30.11
+curl: (28) Connection timed out after 3001 milliseconds
+ISOLATION_BLOCKED
+[PASS] rota olsa bile client1 → app1 (proxy paket iletmez) — beklenen çıkış kodu: 42
+default via 10.77.10.1 dev eth0 
+10.77.10.0/24 dev eth0 proto kernel scope link src 10.77.10.21 
+
+Sonuç: 33 PASS, 0 FAIL
+[PASS] M15_isolation
+
+Sonuç: 22 PASS, 0 FAIL
+[1;32m[PASS][0m Kabul testi geçti: scripts/tests/04_mqtt.sh
+
+[1;34m== Çalıştırılıyor: scripts/tests/05_captures.sh[0m
+   2026-12-28T22:49:27+03:00 — log: evidence/tests/05_captures_20261228T224927.log
+   evidence/pcap/dns_20261228T224927.pcap
+10.77.10.10
+Running as user "root" and group "root". This could be dangerous.
+Running as user "root" and group "root". This could be dangerous.
+[PASS] DNS sorgusu — paket no: 1
+Running as user "root" and group "root". This could be dangerous.
+[PASS] DNS yanıtı — paket no: 2
+   evidence/pcap/portal_20261228T224927.pcap
+Running as user "root" and group "root". This could be dangerous.
+[PASS] ARP isteği — paket no: 1, 2
+Running as user "root" and group "root". This could be dangerous.
+[PASS] ARP yanıtı — paket no: 3
+Running as user "root" and group "root". This could be dangerous.
+[PASS] TCP SYN — paket no: 4
+Running as user "root" and group "root". This could be dangerous.
+[PASS] TCP SYN-ACK — paket no: 5
+Running as user "root" and group "root". This could be dangerous.
+[PASS] TCP ACK — paket no: 6
+Running as user "root" and group "root". This could be dangerous.
+[PASS] TLS ClientHello ve SNI — paket no: 7
+Running as user "root" and group "root". This could be dangerous.
+[PASS] TLS ServerHello — paket no: 9
+Running as user "root" and group "root". This could be dangerous.
+[PASS] Şifreli TLS kayıtları — paket no: 9, 11, 12, 13, 15, 16, 17, 18, 19, 22
+
+Sonuç: 10 PASS, 0 FAIL
+[1;32m[PASS][0m Kabul testi geçti: scripts/tests/05_captures.sh
+
+Sonuç: [1;32m30 PASS[0m, [1;31m0 FAIL[0m

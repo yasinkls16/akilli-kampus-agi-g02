@@ -348,7 +348,7 @@ fi
 
 for suite in "${LIVE_SUITES[@]}"; do
   log "Çalıştırılıyor: $suite"
-  if bash "$suite"; then
+  if bash "$suite" </dev/null; then
     pass "Kabul testi geçti: $suite"
   else
     fail "Kabul testi başarısız: $suite"
