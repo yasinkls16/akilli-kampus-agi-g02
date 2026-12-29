@@ -258,19 +258,21 @@ else
   fi
 fi
 
-# Python birim testleri
+# Python birim testleri (discover kullanılır; harici `scripts` paketleriyle isim çakışmasını önler)
 for test_file in scripts/tests/test_analyze.py scripts/tests/test_http_measure.py scripts/tests/test_failover.py scripts/tests/test_package.py; do
-  if "$PY" -m unittest "$test_file" >/dev/null 2>&1; then
+  if test_out=$("$PY" -m unittest discover -s scripts/tests -p "$(basename "$test_file")" 2>&1); then
     pass "Birim testi geçti: $test_file"
   else
+    printf '%s\n' "$test_out"
     fail "Birim testi başarısız: $test_file"
   fi
 done
 
 if [[ -d src/iot ]]; then
-  if "$PY" -m unittest discover -s src/iot -p 'test_*.py' >/dev/null 2>&1; then
+  if test_out=$("$PY" -m unittest discover -s src/iot -p 'test_*.py' 2>&1); then
     pass "IoT birim testleri geçti (src/iot/test_*.py)"
   else
+    printf '%s\n' "$test_out"
     fail "IoT birim testleri başarısız (src/iot/test_*.py)"
   fi
 fi
@@ -278,9 +280,10 @@ fi
 # Docker gerektirmeyen bash regresyon testleri
 for mock_test in scripts/tests/test_network_helpers.sh scripts/tests/test_setup_mock.sh scripts/tests/test_up_mock.sh; do
   if [[ -f $mock_test ]]; then
-    if bash "$mock_test" >/dev/null 2>&1; then
+    if test_out=$(bash "$mock_test" 2>&1); then
       pass "Kabuk regresyon testi geçti: $mock_test"
     else
+      printf '%s\n' "$test_out"
       fail "Kabuk regresyon testi başarısız: $mock_test"
     fi
   fi
