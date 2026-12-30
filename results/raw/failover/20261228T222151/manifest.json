@@ -1,0 +1,26 @@
+{
+  "batch": "20261228T222151",
+  "kind": "failover",
+  "official": true,
+  "started_at": "2026-12-28T22:21:51+03:00",
+  "group_id": "g02",
+  "kernel": "Linux 6.6.114.1-microsoft-standard-WSL2",
+  "os": "Ubuntu 24.04.5 LTS",
+  "docker_engine": "29.10.2",
+  "compose": "5.8.1",
+  "git_commit": "d536300baa1486fb1da32d25f8960827a447dbb5",
+  "git_dirty": false,
+  "scripts_sha256": "51bed8a30385f5f1f4a04c3052ff12653f3aca0494f2969c15a69b8492e3ae78",
+  "caddyfile_sha256": "6d26076973e0f3eae0f71f067527baaf54d8c3db2302fb4b4481ae41eb8ac5e0",
+  "parameters": {
+    "url": "https://portal.g02.test/ping",
+    "repeats": "1 2 3",
+    "stop_at_s": 30,
+    "start_at_s": 60,
+    "duration_s": 90,
+    "interval_s": 1,
+    "timeout_s": 1,
+    "target_service": "app1"
+  },
+  "images": [{"container":"smartcampus-app1-1","image":"smartcampus/app:1.0","id":"sha256:fe24e7e4633b951881388035ac7e83804f4618152e8929fabef2ef774f7a364a"},{"container":"smartcampus-app2-1","image":"smartcampus/app:1.0","id":"sha256:fe24e7e4633b951881388035ac7e83804f4618152e8929fabef2ef774f7a364a"},{"container":"smartcampus-broker-1","image":"eclipse-mosquitto:2.0.20","id":"sha256:21421af7b32bf9ce508e9090c8eb13bb81f410ca778dc205506180a6f862d0eb"},{"container":"smartcampus-client1-1","image":"smartcampus/client:1.0","id":"sha256:b1ac1539df0b8f6f763544882d7e3149de4af0281c5c5210c31a931561fac03b"},{"container":"smartcampus-client2-1","image":"smartcampus/client:1.0","id":"sha256:b1ac1539df0b8f6f763544882d7e3149de4af0281c5c5210c31a931561fac03b"},{"container":"smartcampus-collector-1","image":"smartcampus/iot:1.0","id":"sha256:29b21f4103401753215aaa9c65272d8acaf23256f0847e1095538b04264cc497"},{"container":"smartcampus-proxy-1","image":"caddy:2.8.4-alpine","id":"sha256:af32e97399febea808609119bb21544d0265c58a02836576e32a2d082c262c17"},{"container":"smartcampus-sensor1-1","image":"smartcampus/iot:1.0","id":"sha256:29b21f4103401753215aaa9c65272d8acaf23256f0847e1095538b04264cc497"},{"container":"smartcampus-sensor2-1","image":"smartcampus/iot:1.0","id":"sha256:29b21f4103401753215aaa9c65272d8acaf23256f0847e1095538b04264cc497"}]
+}

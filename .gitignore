@@ -14,3 +14,6 @@ __pycache__/
 
 # Canlı collector günlüğü sürekli büyür; deney satırları results/raw/mqtt/ altına ayrılır.
 /results/raw/mqtt_messages.csv
+
+# Paketleme çıktısı (teslim zip ve sha256)
+dist/

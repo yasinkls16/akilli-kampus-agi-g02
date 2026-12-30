@@ -1,0 +1,198 @@
+proxy-1  | {"level":"info","ts":1798485893.571809,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"36100","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485893.7732632,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485893.7733715,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485894.773937,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485894.7739685,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485895.7737017,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485895.7737017,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485896.7735913,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485896.7736442,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485897.773586,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485897.7736328,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485898.602814,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"36116","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485898.7735043,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485898.7735374,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485899.7738822,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485899.7738833,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485900.7735276,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485900.7735355,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485901.7737162,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485901.7737496,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485902.7735364,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485902.7735472,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485903.633895,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"37904","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485903.7737122,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485903.7737522,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485904.7735574,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485904.7735891,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485905.7734702,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485905.7734842,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485906.773581,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485906.7736278,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485907.7735398,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485907.7735412,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485908.6632967,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"37916","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485908.7740111,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485908.7740176,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485909.773537,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485909.7735732,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485910.7735693,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485910.7735708,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485911.7736924,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485911.7737298,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485912.7738326,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485912.7738538,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485913.6928844,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"36502","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485913.7734935,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485913.7734978,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485914.773539,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485914.7735333,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485915.7740824,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485915.7741704,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485916.77314,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485916.773194,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485917.773598,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485917.773598,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485918.7234488,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"36518","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485918.7739964,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485918.7739956,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485919.7746522,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485919.77468,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485920.774774,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485920.7747808,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485921.7732959,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485921.773309,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485922.7739258,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485922.7739627,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485923.755178,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"43778","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485923.7736816,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485923.7737381,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485924.7734392,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485925.0739524,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485925.7734945,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485926.0736864,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485926.774275,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485927.0740812,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485927.7735183,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485928.073189,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485928.773718,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485928.786701,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"43782","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485929.0744326,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485929.7738235,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485930.07424,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485930.774203,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485931.0739985,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485931.773604,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485932.074047,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485932.7736409,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485933.0733669,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485933.7734723,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485933.819301,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"33000","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485934.0741746,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485934.77416,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485935.0747557,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485935.7739134,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485936.074252,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485936.7736402,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485937.0740197,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485937.7734787,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485938.0737877,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485938.7738066,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485938.8507612,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"33016","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485939.0740151,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485939.7741125,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485940.0748718,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485940.7741446,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485941.0745368,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485941.7739778,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485942.0744848,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485942.7738917,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485943.0745714,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485943.7735333,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485943.8797643,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"38878","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485944.0733685,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485944.7739856,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485945.0743043,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485945.773945,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485946.073694,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485946.7737217,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485947.0739703,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485947.773522,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485948.073862,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485948.7733786,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485948.9091897,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"38882","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485949.0734968,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485949.7734203,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485950.0734575,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485950.7738106,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485951.074604,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485951.773215,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485952.0735419,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485952.7738142,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485953.0734732,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485953.773326,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485953.9393966,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"58018","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485954.0738938,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"HTTP request failed","host":"app1:8080","error":"Get \"http://app1:8080/health\": dial tcp: lookup app1: i/o timeout"}
+proxy-1  | {"level":"info","ts":1798485954.7731347,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485954.7739143,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485955.7739854,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485955.773993,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485956.7736816,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485956.7736878,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485957.7737257,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485957.7738338,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485958.7732024,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485958.7732022,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485958.9703166,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"58032","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485959.7740958,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485959.7740958,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485960.7736516,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485960.7736485,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485961.774014,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485961.7740247,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485962.774046,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485962.774052,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485963.7738466,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485963.7739139,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485964.0015304,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50040","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485964.7736797,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485964.7736783,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485965.7735639,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485965.7735682,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485966.7739117,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485966.773946,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485967.7735758,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485967.7735915,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485968.773797,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485968.7738307,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485969.0320976,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50056","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485969.7733905,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485969.7734563,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485970.7736201,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485970.7736363,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485971.7740424,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485971.774041,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485972.7743618,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485972.7744026,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485973.7734601,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485973.773464,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485974.0623887,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50692","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485974.7736037,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485974.7736123,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485975.7735872,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485975.7735982,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485976.7735693,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485976.773602,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485977.773827,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485977.7738295,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485978.7736893,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485978.7736948,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485979.0936766,"logger":"admin.api","msg":"received request","method":"GET","host":"127.0.0.1:2019","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50700","headers":{"Accept":["*/*"],"Connection":["close"],"User-Agent":["Wget"]}}
+proxy-1  | {"level":"info","ts":1798485979.7741172,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485979.7741637,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485980.773612,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485980.7736216,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485981.774233,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}
+proxy-1  | {"level":"info","ts":1798485981.7742407,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485982.7782319,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app1:8080"}
+proxy-1  | {"level":"info","ts":1798485982.7782295,"logger":"http.handlers.reverse_proxy.health_checker.active","msg":"host is up","host":"app2:8080"}

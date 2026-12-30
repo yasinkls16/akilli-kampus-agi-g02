@@ -28,7 +28,7 @@ for name in app1 app2; do
     # olmamalı ve sistem çözümleyicisi de hiçbir adres döndürmemelidir.
     users_ip=$(container_ip "$name" campus_users) || die "$name ağ üyeliği okunamadı"
     if [[ $rc -eq 9 && $reply == *'timed out'* && -z $users_ip ]] &&
-       ! timeout 10 docker compose exec -T client1 getent ahostsv4 "$name" >/dev/null 2>&1; then
+       ! timeout -k 2 12 docker compose exec -T client1 timeout 8 getent ahostsv4 "$name" </dev/null >/dev/null 2>&1; then
       pass "users içinde $name çözülmedi; ağ üyeliği yok (Docker DNS zaman aşımı, NXDOMAIN değil)"
     else
       fail "users içinde $name DNS sorgusu yanıt vermedi (dig çıkış kodu $rc)"
